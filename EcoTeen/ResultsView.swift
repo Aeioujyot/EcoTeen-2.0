@@ -1,0 +1,164 @@
+//
+//  ResultsView.swift
+//  EcoTeen
+//
+//  Created by Abhijyot Chadha on 8/1/25.
+//
+
+import SwiftUI
+
+struct ResultsView: View {
+    let result: CarbonFootprintResult
+    @ObservedObject var viewModel: CarbonFootprintViewModel
+    @Environment(\.dismiss) var dismiss
+    @State private var shouldSaveOnDismiss = true
+    
+    var body: some View {
+        NavigationView {
+            ScrollView {
+                VStack(spacing: 20) {
+                    VStack(spacing: 10) {
+                        Text("Your Carbon Footprint")
+                            .font(.title)
+                            .bold()
+                        
+                        Text("\(result.dailyEmissions, specifier: "%.1f") kg CO₂/day")
+                            .font(.largeTitle)
+                            .foregroundColor(viewModel.getEmissionColor(for: result.dailyEmissions))
+                        
+                        Text("\(result.annualEmissions, specifier: "%.0f") kg CO₂/year")
+                            .font(.title2)
+                            .foregroundColor(.secondary)
+                        
+                        Text("Impact Level: \(result.impactLevel)")
+                            .font(.headline)
+                            .padding(.horizontal, 20)
+                            .padding(.vertical, 10)
+                            .background(backgroundColorForImpact(result.impactLevel))
+                            .foregroundColor(.white)
+                            .cornerRadius(20)
+                    }
+                    .padding()
+                    
+                    VStack(alignment: .leading, spacing: 15) {
+                        Text("Breakdown")
+                            .font(.headline)
+                        
+                        ProgressBar(label: "Travel", percentage: result.travelPercentage, color: .blue)
+                        ProgressBar(label: "Digital", percentage: result.digitalPercentage, color: .purple)
+                        ProgressBar(label: "Diet", percentage: result.dietPercentage, color: .orange)
+                        ProgressBar(label: "Plastic", percentage: result.plasticPercentage, color: .red)
+                        ProgressBar(label: "Water", percentage: result.waterPercentage, color: .cyan)
+                    }
+                    .padding()
+                    .background(Color.gray.opacity(0.1))
+                    .cornerRadius(15)
+                    .padding(.horizontal)
+                    
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("Tips to Reduce Your Footprint")
+                            .font(.headline)
+                        
+                        ForEach(result.tips, id: \.self) { tip in
+                            HStack(alignment: .top) {
+                                Image(systemName: "leaf.fill")
+                                    .foregroundColor(.green)
+                                Text(tip)
+                                    .font(.body)
+                            }
+                        }
+                    }
+                    .padding()
+                    .background(Color.green.opacity(0.1))
+                    .cornerRadius(15)
+                    .padding(.horizontal)
+                    
+                    HStack(spacing: 20) {
+                        Button(action: {
+                            viewModel.saveCurrentResult()
+                            dismiss()
+                        }) {
+                            Text("Save Result")
+                                .frame(maxWidth: .infinity)
+                                .padding()
+                                .background(Color.blue)
+                                .foregroundColor(.white)
+                                .cornerRadius(10)
+                        }
+                        
+                        Button(action: {
+                            // Don't save when calculating again
+                            shouldSaveOnDismiss = false
+                            dismiss()
+                        }) {
+                            Text("Calculate Again")
+                                .frame(maxWidth: .infinity)
+                                .padding()
+                                .background(Color.gray.opacity(0.3))
+                                .foregroundColor(.primary)
+                                .cornerRadius(10)
+                        }
+                    }
+                    .padding(.horizontal)
+                    .padding(.bottom)
+                }
+            }
+            .navigationBarTitleDisplayMode(.inline)
+        }
+        .onDisappear {
+            // Auto-save when sheet is dismissed by swiping down, but not when "Calculate Again" is pressed
+            if shouldSaveOnDismiss {
+                viewModel.saveCurrentResult()
+            }
+        }
+    }
+    
+    func backgroundColorForImpact(_ impact: String) -> Color {
+        switch impact {
+        case "Excellent":
+            return .green
+        case "Good":
+            return .blue
+        case "Average":
+            return .orange
+        case "High":
+            return .red
+        default:
+            return .purple
+        }
+    }
+}
+
+struct ProgressBar: View {
+    let label: String
+    let percentage: Double
+    let color: Color
+    
+    var body: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            HStack {
+                Text(label)
+                    .font(.subheadline)
+                Spacer()
+                Text("\(Int(percentage))%")
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+            }
+            
+            GeometryReader { geometry in
+                ZStack(alignment: .leading) {
+                    Rectangle()
+                        .fill(Color.gray.opacity(0.2))
+                        .frame(height: 10)
+                        .cornerRadius(5)
+                    
+                    Rectangle()
+                        .fill(color)
+                        .frame(width: geometry.size.width * (percentage / 100), height: 10)
+                        .cornerRadius(5)
+                }
+            }
+            .frame(height: 10)
+        }
+    }
+}

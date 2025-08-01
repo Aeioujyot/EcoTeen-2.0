@@ -9,9 +9,15 @@ import SwiftUI
 
 @main
 struct EcoTeenApp: App {
+    @StateObject private var notificationManager = NotificationManager.shared
+    
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .onAppear {
+                    // Request notification permissions and set up daily notifications
+                    notificationManager.checkNotificationStatus()
+                }
         }
     }
 }

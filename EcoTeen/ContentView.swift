@@ -8,14 +8,43 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var selectedTab = 0
+    @StateObject private var viewModel = CarbonFootprintViewModel()
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView(selection: $selectedTab) {
+            HomeView(selectedTab: $selectedTab)
+                .tabItem {
+                    Label("Home", systemImage: "house.fill")
+                }
+                .tag(0)
+            
+            CalculatorView()
+                .tabItem {
+                    Label("Calculator", systemImage: "leaf.circle.fill")
+                }
+                .tag(1)
+            
+            HistoryView()
+                .tabItem {
+                    Label("History", systemImage: "chart.line.uptrend.xyaxis")
+                }
+                .tag(2)
+            
+            TipsView()
+                .tabItem {
+                    Label("Tips", systemImage: "lightbulb.fill")
+                }
+                .tag(3)
+            
+            ProfileView()
+                .tabItem {
+                    Label("Profile", systemImage: "person.circle.fill")
+                }
+                .tag(4)
         }
-        .padding()
+        .accentColor(.green)
+        .environmentObject(viewModel)
     }
 }
 
