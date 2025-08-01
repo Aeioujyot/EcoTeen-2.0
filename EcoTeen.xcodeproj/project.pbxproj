@@ -1,0 +1,557 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXContainerItemProxy section */
+		830D0CBA2E3C7FB300391BD1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 830D0CA12E3C7FB100391BD1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 830D0CA82E3C7FB100391BD1;
+			remoteInfo = EcoTeen;
+		};
+		830D0CC42E3C7FB300391BD1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 830D0CA12E3C7FB100391BD1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 830D0CA82E3C7FB100391BD1;
+			remoteInfo = EcoTeen;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		830D0CA92E3C7FB100391BD1 /* EcoTeen.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = EcoTeen.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		830D0CB92E3C7FB300391BD1 /* EcoTeenTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EcoTeenTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		830D0CC32E3C7FB300391BD1 /* EcoTeenUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EcoTeenUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		830D0CAB2E3C7FB100391BD1 /* EcoTeen */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = EcoTeen;
+			sourceTree = "<group>";
+		};
+		830D0CBC2E3C7FB300391BD1 /* EcoTeenTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = EcoTeenTests;
+			sourceTree = "<group>";
+		};
+		830D0CC62E3C7FB300391BD1 /* EcoTeenUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = EcoTeenUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		830D0CA62E3C7FB100391BD1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		830D0CB62E3C7FB300391BD1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		830D0CC02E3C7FB300391BD1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		830D0CA02E3C7FB100391BD1 = {
+			isa = PBXGroup;
+			children = (
+				830D0CAB2E3C7FB100391BD1 /* EcoTeen */,
+				830D0CBC2E3C7FB300391BD1 /* EcoTeenTests */,
+				830D0CC62E3C7FB300391BD1 /* EcoTeenUITests */,
+				830D0CAA2E3C7FB100391BD1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		830D0CAA2E3C7FB100391BD1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				830D0CA92E3C7FB100391BD1 /* EcoTeen.app */,
+				830D0CB92E3C7FB300391BD1 /* EcoTeenTests.xctest */,
+				830D0CC32E3C7FB300391BD1 /* EcoTeenUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		830D0CA82E3C7FB100391BD1 /* EcoTeen */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 830D0CCD2E3C7FB300391BD1 /* Build configuration list for PBXNativeTarget "EcoTeen" */;
+			buildPhases = (
+				830D0CA52E3C7FB100391BD1 /* Sources */,
+				830D0CA62E3C7FB100391BD1 /* Frameworks */,
+				830D0CA72E3C7FB100391BD1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				830D0CAB2E3C7FB100391BD1 /* EcoTeen */,
+			);
+			name = EcoTeen;
+			packageProductDependencies = (
+			);
+			productName = EcoTeen;
+			productReference = 830D0CA92E3C7FB100391BD1 /* EcoTeen.app */;
+			productType = "com.apple.product-type.application";
+		};
+		830D0CB82E3C7FB300391BD1 /* EcoTeenTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 830D0CD02E3C7FB300391BD1 /* Build configuration list for PBXNativeTarget "EcoTeenTests" */;
+			buildPhases = (
+				830D0CB52E3C7FB300391BD1 /* Sources */,
+				830D0CB62E3C7FB300391BD1 /* Frameworks */,
+				830D0CB72E3C7FB300391BD1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				830D0CBB2E3C7FB300391BD1 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				830D0CBC2E3C7FB300391BD1 /* EcoTeenTests */,
+			);
+			name = EcoTeenTests;
+			packageProductDependencies = (
+			);
+			productName = EcoTeenTests;
+			productReference = 830D0CB92E3C7FB300391BD1 /* EcoTeenTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		830D0CC22E3C7FB300391BD1 /* EcoTeenUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 830D0CD32E3C7FB300391BD1 /* Build configuration list for PBXNativeTarget "EcoTeenUITests" */;
+			buildPhases = (
+				830D0CBF2E3C7FB300391BD1 /* Sources */,
+				830D0CC02E3C7FB300391BD1 /* Frameworks */,
+				830D0CC12E3C7FB300391BD1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				830D0CC52E3C7FB300391BD1 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				830D0CC62E3C7FB300391BD1 /* EcoTeenUITests */,
+			);
+			name = EcoTeenUITests;
+			packageProductDependencies = (
+			);
+			productName = EcoTeenUITests;
+			productReference = 830D0CC32E3C7FB300391BD1 /* EcoTeenUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		830D0CA12E3C7FB100391BD1 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1620;
+				LastUpgradeCheck = 1620;
+				TargetAttributes = {
+					830D0CA82E3C7FB100391BD1 = {
+						CreatedOnToolsVersion = 16.2;
+					};
+					830D0CB82E3C7FB300391BD1 = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = 830D0CA82E3C7FB100391BD1;
+					};
+					830D0CC22E3C7FB300391BD1 = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = 830D0CA82E3C7FB100391BD1;
+					};
+				};
+			};
+			buildConfigurationList = 830D0CA42E3C7FB100391BD1 /* Build configuration list for PBXProject "EcoTeen" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 830D0CA02E3C7FB100391BD1;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 830D0CAA2E3C7FB100391BD1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				830D0CA82E3C7FB100391BD1 /* EcoTeen */,
+				830D0CB82E3C7FB300391BD1 /* EcoTeenTests */,
+				830D0CC22E3C7FB300391BD1 /* EcoTeenUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		830D0CA72E3C7FB100391BD1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		830D0CB72E3C7FB300391BD1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		830D0CC12E3C7FB300391BD1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		830D0CA52E3C7FB100391BD1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		830D0CB52E3C7FB300391BD1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		830D0CBF2E3C7FB300391BD1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		830D0CBB2E3C7FB300391BD1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 830D0CA82E3C7FB100391BD1 /* EcoTeen */;
+			targetProxy = 830D0CBA2E3C7FB300391BD1 /* PBXContainerItemProxy */;
+		};
+		830D0CC52E3C7FB300391BD1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 830D0CA82E3C7FB100391BD1 /* EcoTeen */;
+			targetProxy = 830D0CC42E3C7FB300391BD1 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		830D0CCB2E3C7FB300391BD1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		830D0CCC2E3C7FB300391BD1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		830D0CCE2E3C7FB300391BD1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"EcoTeen/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.abhijyotchadha.EcoTeen;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		830D0CCF2E3C7FB300391BD1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"EcoTeen/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.abhijyotchadha.EcoTeen;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		830D0CD12E3C7FB300391BD1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.abhijyotchadha.EcoTeenTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/EcoTeen.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/EcoTeen";
+			};
+			name = Debug;
+		};
+		830D0CD22E3C7FB300391BD1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.abhijyotchadha.EcoTeenTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/EcoTeen.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/EcoTeen";
+			};
+			name = Release;
+		};
+		830D0CD42E3C7FB300391BD1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.abhijyotchadha.EcoTeenUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = EcoTeen;
+			};
+			name = Debug;
+		};
+		830D0CD52E3C7FB300391BD1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.abhijyotchadha.EcoTeenUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = EcoTeen;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		830D0CA42E3C7FB100391BD1 /* Build configuration list for PBXProject "EcoTeen" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				830D0CCB2E3C7FB300391BD1 /* Debug */,
+				830D0CCC2E3C7FB300391BD1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		830D0CCD2E3C7FB300391BD1 /* Build configuration list for PBXNativeTarget "EcoTeen" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				830D0CCE2E3C7FB300391BD1 /* Debug */,
+				830D0CCF2E3C7FB300391BD1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		830D0CD02E3C7FB300391BD1 /* Build configuration list for PBXNativeTarget "EcoTeenTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				830D0CD12E3C7FB300391BD1 /* Debug */,
+				830D0CD22E3C7FB300391BD1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		830D0CD32E3C7FB300391BD1 /* Build configuration list for PBXNativeTarget "EcoTeenUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				830D0CD42E3C7FB300391BD1 /* Debug */,
+				830D0CD52E3C7FB300391BD1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 830D0CA12E3C7FB100391BD1 /* Project object */;
+}
