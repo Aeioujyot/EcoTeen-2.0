@@ -11,6 +11,7 @@ struct HomeView: View {
     @EnvironmentObject var viewModel: CarbonFootprintViewModel
     @Binding var selectedTab: Int
     @StateObject private var suggestionManager = WeeklySuggestionManager()
+    @Environment(\.horizontalSizeClass) var horizontalSizeClass
     
     var body: some View {
         NavigationView {
@@ -184,7 +185,7 @@ struct RecentFootprintCard: View {
                         .cornerRadius(15)
                         .overlay(
                             RoundedRectangle(cornerRadius: 15)
-                                .stroke(Color.orange.opacity(0.3), lineWidth: 1)
+                                .border(Color.orange.opacity(0.3), width: 1)
                         )
                     }
                 }
@@ -281,17 +282,7 @@ struct WeeklySuggestionCard: View {
             )
         )
         .cornerRadius(20)
-        .overlay(
-            RoundedRectangle(cornerRadius: 20)
-                .stroke(
-                    LinearGradient(
-                        colors: [Color.green.opacity(0.3), Color.teal.opacity(0.2)],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    ),
-                    lineWidth: 1
-                )
-        )
+        .border(Color.green.opacity(0.2), width: 1)
     }
 }
 
@@ -337,13 +328,7 @@ struct ImprovementTipsView: View {
                     VStack(spacing: 15) {
                         ZStack {
                             Circle()
-                                .fill(
-                                    LinearGradient(
-                                        colors: [Color.orange.opacity(0.3), Color.yellow.opacity(0.2)],
-                                        startPoint: .topLeading,
-                                        endPoint: .bottomTrailing
-                                    )
-                                )
+                                .foregroundColor(Color.orange.opacity(0.2))
                                 .frame(width: 100, height: 100)
                             
                             Image(systemName: "lightbulb.fill")
@@ -623,9 +608,6 @@ struct ImprovementTipCard: View {
         .padding()
         .background(Color.green.opacity(0.05))
         .cornerRadius(15)
-        .overlay(
-            RoundedRectangle(cornerRadius: 15)
-                .stroke(Color.green.opacity(0.2), lineWidth: 1)
-        )
+        .border(Color.green.opacity(0.2), width: 1)
     }
 }

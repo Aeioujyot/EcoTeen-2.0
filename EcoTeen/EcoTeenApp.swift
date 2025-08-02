@@ -13,7 +13,7 @@ struct EcoTeenApp: App {
     
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            AuthenticationView()
                 .onAppear {
                     // Request notification permissions and set up daily notifications
                     notificationManager.checkNotificationStatus()

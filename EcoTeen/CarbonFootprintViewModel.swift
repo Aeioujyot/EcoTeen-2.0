@@ -12,12 +12,22 @@ class CarbonFootprintViewModel: ObservableObject {
     @Published var footprintData = CarbonFootprintData()
     @Published var currentResult: CarbonFootprintResult?
     @Published var savedResults: [CarbonFootprintResult] = []
+    @Published var isSubmittingToBackend = false
+    @Published var backendSyncStatus: BackendSyncStatus = .idle
     
     private let userDefaults = UserDefaults.standard
     private let resultsKey = "savedCarbonFootprintResults"
+    private let networkManager = NetworkManager.shared
     
     init() {
         loadSavedResults()
+    }
+    
+    enum BackendSyncStatus {
+        case idle
+        case syncing
+        case success
+        case failure(String)
     }
     
     func calculateFootprint() {
@@ -50,6 +60,47 @@ class CarbonFootprintViewModel: ObservableObject {
             // Add the new result
             savedResults.append(result)
             saveToPersistence()
+            
+            // Sync to backend if authenticated
+            if networkManager.isAuthenticated {
+                syncToBackend()
+            }
+        }
+    }
+    
+    func syncToBackend() {
+        guard networkManager.isAuthenticated else {
+            backendSyncStatus = .failure("Not authenticated")
+            return
+        }
+        
+        isSubmittingToBackend = true
+        backendSyncStatus = .syncing
+        
+        Task {
+            do {
+                let response = try await networkManager.submitCarbonFootprint(footprintData)
+                
+                await MainActor.run {
+                    isSubmittingToBackend = false
+                    backendSyncStatus = .success
+                    
+                    // Reset status after 3 seconds
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+                        self.backendSyncStatus = .idle
+                    }
+                }
+            } catch {
+                await MainActor.run {
+                    isSubmittingToBackend = false
+                    backendSyncStatus = .failure(error.localizedDescription)
+                    
+                    // Reset status after 5 seconds
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
+                        self.backendSyncStatus = .idle
+                    }
+                }
+            }
         }
     }
     

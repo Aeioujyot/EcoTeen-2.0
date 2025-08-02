@@ -9,6 +9,7 @@ import SwiftUI
 
 struct TipsView: View {
     @State private var selectedCategory = "All"
+    @Environment(\.horizontalSizeClass) var horizontalSizeClass
     let categories = ["All", "Transport", "Food", "Energy", "Shopping", "Digital"]
     
     let tips = [
@@ -75,12 +76,27 @@ struct TipsView: View {
                 }
                 
                 ScrollView {
-                    LazyVStack(spacing: 15) {
-                        ForEach(filteredTips) { tip in
-                            TipCard(tip: tip)
+                    if UIDevice.current.userInterfaceIdiom == .pad {
+                        // iPad layout with adaptive grid
+                        let columns = horizontalSizeClass == .regular ? 
+                            [GridItem(.flexible(), spacing: 15), GridItem(.flexible(), spacing: 15)] :
+                            [GridItem(.flexible())]
+                        
+                        LazyVGrid(columns: columns, spacing: 15) {
+                            ForEach(filteredTips) { tip in
+                                TipCard(tip: tip)
+                            }
                         }
+                        .padding()
+                    } else {
+                        // iPhone layout with list
+                        LazyVStack(spacing: 15) {
+                            ForEach(filteredTips) { tip in
+                                TipCard(tip: tip)
+                            }
+                        }
+                        .padding()
                     }
-                    .padding()
                 }
             }
             .navigationTitle("Eco Tips")

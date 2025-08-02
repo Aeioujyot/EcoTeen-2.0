@@ -40,6 +40,10 @@ struct ResultsView: View {
                     }
                     .padding()
                     
+                    // Backend Sync Status
+                    BackendSyncStatusView(viewModel: viewModel)
+                        .padding(.horizontal)
+                    
                     VStack(alignment: .leading, spacing: 15) {
                         Text("Breakdown")
                             .font(.headline)
@@ -148,17 +152,67 @@ struct ProgressBar: View {
             GeometryReader { geometry in
                 ZStack(alignment: .leading) {
                     Rectangle()
-                        .fill(Color.gray.opacity(0.2))
+                        .foregroundColor(Color.gray.opacity(0.2))
                         .frame(height: 10)
                         .cornerRadius(5)
                     
                     Rectangle()
-                        .fill(color)
+                        .foregroundColor(color)
                         .frame(width: geometry.size.width * (percentage / 100), height: 10)
                         .cornerRadius(5)
                 }
             }
             .frame(height: 10)
+        }
+    }
+}
+
+struct BackendSyncStatusView: View {
+    @ObservedObject var viewModel: CarbonFootprintViewModel
+    
+    var body: some View {
+        switch viewModel.backendSyncStatus {
+        case .idle:
+            EmptyView()
+        case .syncing:
+            HStack {
+                ProgressView()
+                    .scaleEffect(0.8)
+                Text("Syncing to cloud...")
+                    .font(.caption)
+                Spacer()
+            }
+            .padding()
+            .background(Color.blue.opacity(0.1))
+            .cornerRadius(10)
+        case .success:
+            HStack {
+                Image(systemName: "checkmark.circle.fill")
+                    .foregroundColor(.green)
+                Text("Synced to cloud successfully")
+                    .font(.caption)
+                Spacer()
+            }
+            .padding()
+            .background(Color.green.opacity(0.1))
+            .cornerRadius(10)
+        case .failure(let message):
+            HStack {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .foregroundColor(.orange)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Sync failed - saved locally")
+                        .font(.caption)
+                        .fontWeight(.semibold)
+                    Text(message)
+                        .font(.caption2)
+                        .foregroundColor(.secondary)
+                }
+                Spacer()
+            }
+            .padding()
+            .background(Color.orange.opacity(0.1))
+            .cornerRadius(10)
         }
     }
 }

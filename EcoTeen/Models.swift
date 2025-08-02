@@ -32,12 +32,12 @@ struct CarbonFootprintData: Codable {
     // Emission Factors (kg CO2) - Updated for better accuracy
     static let carEmissionFactor = 0.411 // kg CO2 per mile (EPA 2023 average)
     static let busEmissionFactor = 0.064 // kg CO2 per mile (public transit average)
-    static let screenTimeEmissionFactor = 0.071 // kg CO2 per hour (includes device + network + data centers)
-    static let foodEmissionFactor = 2.0 // kg CO2 per kg non-meat food
-    static let meatEmissionFactor = 35.8 // kg CO2 per kg meat (beef/lamb average)
-    static let plasticItemEmissionFactor = 0.05 // kg CO2 per item (production + disposal)
-    static let plasticUtensilEmissionFactor = 0.01 // kg CO2 per utensil
-    static let waterEmissionFactor = 0.003 // kg CO2 per minute (heating + treatment)
+    static let screenTimeEmissionFactor = 0.05 // kg CO2 per hour (teenager-friendly calculation)
+    static let foodEmissionFactor = 1.5 // kg CO2 per kg non-meat food (teenager-friendly calculation)
+    static let meatEmissionFactor = 6.5 // kg CO2 per kg meat (teenager-friendly calculation)
+    static let plasticItemEmissionFactor = 0.02 // kg CO2 per item (teenager-friendly calculation)
+    static let plasticUtensilEmissionFactor = 0.005 // kg CO2 per utensil (teenager-friendly calculation)
+    static let waterEmissionFactor = 0.002 // kg CO2 per minute (teenager-friendly calculation)
     static let averageMealWeight = 0.4 // kg per meal (teenager average)
     
     var travelEmissions: Double {

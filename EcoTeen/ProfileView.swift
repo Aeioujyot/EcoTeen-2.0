@@ -9,7 +9,11 @@ import SwiftUI
 
 struct ProfileView: View {
     @StateObject private var profileViewModel = ProfileViewModel()
+    @StateObject private var networkManager = NetworkManager.shared
     @State private var showingSaveAlert = false
+    @State private var isSyncingToBackend = false
+    @State private var showingLogoutAlert = false
+    @Environment(\.horizontalSizeClass) var horizontalSizeClass
     
     var body: some View {
         NavigationView {
@@ -19,13 +23,7 @@ struct ProfileView: View {
                     VStack(spacing: 15) {
                         ZStack {
                             Circle()
-                                .fill(
-                                    LinearGradient(
-                                        colors: [Color.green.opacity(0.3), Color.teal.opacity(0.2)],
-                                        startPoint: .topLeading,
-                                        endPoint: .bottomTrailing
-                                    )
-                                )
+                                .foregroundColor(Color.green.opacity(0.2))
                                 .frame(width: 120, height: 120)
                             
                             Image(systemName: "person.circle.fill")
@@ -80,11 +78,8 @@ struct ProfileView: View {
                         }
                     }
                     .padding()
-                    .background(
-                        RoundedRectangle(cornerRadius: 16)
-                            .fill(Color.gray.opacity(0.05))
-                            .stroke(Color.green.opacity(0.2), lineWidth: 1)
-                    )
+                    .background(Color.gray.opacity(0.05))
+                    .cornerRadius(16)
                     
                     // School Information Section
                     VStack(alignment: .leading, spacing: 20) {
@@ -105,11 +100,8 @@ struct ProfileView: View {
                         )
                     }
                     .padding()
-                    .background(
-                        RoundedRectangle(cornerRadius: 16)
-                            .fill(Color.gray.opacity(0.05))
-                            .stroke(Color.teal.opacity(0.2), lineWidth: 1)
-                    )
+                    .background(Color.gray.opacity(0.05))
+                    .cornerRadius(16)
                     
                     // Contact Information Section
                     VStack(alignment: .leading, spacing: 20) {
@@ -132,18 +124,57 @@ struct ProfileView: View {
                         )
                     }
                     .padding()
-                    .background(
-                        RoundedRectangle(cornerRadius: 16)
-                            .fill(Color.gray.opacity(0.05))
-                            .stroke(Color.green.opacity(0.2), lineWidth: 1)
-                    )
+                    .background(Color.gray.opacity(0.05))
+                    .cornerRadius(16)
+                    
+                    // Account Section (if authenticated)
+                    if networkManager.isAuthenticated {
+                        VStack(alignment: .leading, spacing: 20) {
+                            HStack {
+                                Image(systemName: "icloud.fill")
+                                    .foregroundColor(.blue)
+                                    .font(.title3)
+                                Text("Account")
+                                    .font(.headline)
+                                    .bold()
+                            }
+                            
+                            VStack(spacing: 15) {
+                                HStack {
+                                    Image(systemName: "checkmark.circle.fill")
+                                        .foregroundColor(.green)
+                                    Text("Data syncing to cloud")
+                                        .font(.subheadline)
+                                    Spacer()
+                                }
+                                
+                                Button("Sign Out") {
+                                    showingLogoutAlert = true
+                                }
+                                .frame(maxWidth: .infinity)
+                                .padding()
+                                .background(Color.red.opacity(0.1))
+                                .foregroundColor(.red)
+                                .cornerRadius(12)
+                            }
+                        }
+                        .padding()
+                        .background(Color.gray.opacity(0.05))
+                        .cornerRadius(16)
+                    }
                     
                     // Save Button
                     Button(action: saveProfile) {
                         HStack {
-                            Image(systemName: "checkmark.circle.fill")
-                                .font(.title3)
-                            Text("Save Profile")
+                            if isSyncingToBackend {
+                                ProgressView()
+                                    .scaleEffect(0.8)
+                                    .foregroundColor(.white)
+                            } else {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .font(.title3)
+                            }
+                            Text(networkManager.isAuthenticated ? "Save & Sync Profile" : "Save Profile")
                                 .font(.headline)
                                 .bold()
                         }
@@ -159,6 +190,7 @@ struct ProfileView: View {
                         .foregroundColor(.white)
                         .cornerRadius(16)
                     }
+                    .disabled(isSyncingToBackend)
                     .padding(.top, 10)
                     
                     Spacer(minLength: 30)
@@ -171,12 +203,43 @@ struct ProfileView: View {
             } message: {
                 Text("Your profile has been updated successfully!")
             }
+            .alert("Sign Out", isPresented: $showingLogoutAlert) {
+                Button("Cancel", role: .cancel) { }
+                Button("Sign Out", role: .destructive) {
+                    networkManager.logout()
+                }
+            } message: {
+                Text("Are you sure you want to sign out? Your local data will remain on this device.")
+            }
         }
     }
     
     private func saveProfile() {
         profileViewModel.saveProfile()
-        showingSaveAlert = true
+        
+        // Sync to backend if authenticated
+        if networkManager.isAuthenticated {
+            isSyncingToBackend = true
+            
+            Task {
+                do {
+                    try await networkManager.updateProfile(profileViewModel.profile)
+                    
+                    await MainActor.run {
+                        isSyncingToBackend = false
+                        showingSaveAlert = true
+                    }
+                } catch {
+                    await MainActor.run {
+                        isSyncingToBackend = false
+                        showingSaveAlert = true // Still show success for local save
+                    }
+                }
+            }
+        } else {
+            showingSaveAlert = true
+        }
+        
         hideKeyboard()
     }
     
@@ -197,7 +260,7 @@ struct ProfileInputField: View {
         HStack(spacing: 15) {
             ZStack {
                 Circle()
-                    .fill(iconColor.opacity(0.1))
+                    .foregroundColor(iconColor.opacity(0.1))
                     .frame(width: 40, height: 40)
                 
                 Image(systemName: icon)
@@ -213,9 +276,5 @@ struct ProfileInputField: View {
         .padding()
         .background(Color.white.opacity(0.8))
         .cornerRadius(12)
-        .overlay(
-            RoundedRectangle(cornerRadius: 12)
-                .stroke(Color.gray.opacity(0.2), lineWidth: 1)
-        )
     }
 }
