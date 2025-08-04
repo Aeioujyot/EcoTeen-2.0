@@ -104,7 +104,7 @@ struct CalculatorView: View {
         VStack(alignment: .leading, spacing: 15) {
             Label("Travel", systemImage: "car.fill")
                 .font(.headline)
-                .foregroundColor(.primary)
+                .foregroundColor(Color("PrimaryText"))
             
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
@@ -129,7 +129,7 @@ struct CalculatorView: View {
             }
         }
         .padding()
-        .background(Color.gray.opacity(0.1))
+        .background(Color("CardBackground"))
         .cornerRadius(15)
     }
     
@@ -137,7 +137,7 @@ struct CalculatorView: View {
         VStack(alignment: .leading, spacing: 15) {
             Label("Digital Usage", systemImage: "iphone")
                 .font(.headline)
-                .foregroundColor(.primary)
+                .foregroundColor(Color("PrimaryText"))
             
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
@@ -151,7 +151,7 @@ struct CalculatorView: View {
             }
         }
         .padding()
-        .background(Color.gray.opacity(0.1))
+        .background(Color("CardBackground"))
         .cornerRadius(15)
     }
     
@@ -159,7 +159,7 @@ struct CalculatorView: View {
         VStack(alignment: .leading, spacing: 15) {
             Label("Diet", systemImage: "fork.knife")
                 .font(.headline)
-                .foregroundColor(.primary)
+                .foregroundColor(Color("PrimaryText"))
             
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
@@ -191,7 +191,7 @@ struct CalculatorView: View {
             }
         }
         .padding()
-        .background(Color.gray.opacity(0.1))
+        .background(Color("CardBackground"))
         .cornerRadius(15)
     }
     
@@ -199,7 +199,7 @@ struct CalculatorView: View {
         VStack(alignment: .leading, spacing: 15) {
             Label("Plastic Usage", systemImage: "trash.fill")
                 .font(.headline)
-                .foregroundColor(.primary)
+                .foregroundColor(Color("PrimaryText"))
             
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
@@ -230,7 +230,7 @@ struct CalculatorView: View {
             }
         }
         .padding()
-        .background(Color.gray.opacity(0.1))
+        .background(Color("CardBackground"))
         .cornerRadius(15)
     }
     
@@ -238,7 +238,7 @@ struct CalculatorView: View {
         VStack(alignment: .leading, spacing: 15) {
             Label("Water Usage", systemImage: "drop.fill")
                 .font(.headline)
-                .foregroundColor(.primary)
+                .foregroundColor(Color("PrimaryText"))
             
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
@@ -252,7 +252,7 @@ struct CalculatorView: View {
             }
         }
         .padding()
-        .background(Color.gray.opacity(0.1))
+        .background(Color("CardBackground"))
         .cornerRadius(15)
     }
     

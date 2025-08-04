@@ -92,6 +92,7 @@ struct HomeView: View {
                 }
             }
             .navigationBarHidden(true)
+            .background(Color("BackgroundColor"))
         }
     }
 }
@@ -185,7 +186,7 @@ struct RecentFootprintCard: View {
                         .cornerRadius(15)
                         .overlay(
                             RoundedRectangle(cornerRadius: 15)
-                                .border(Color.orange.opacity(0.3), width: 1)
+                                .stroke(Color.orange.opacity(0.3), lineWidth: 1)
                         )
                     }
                 }
@@ -282,7 +283,10 @@ struct WeeklySuggestionCard: View {
             )
         )
         .cornerRadius(20)
-        .border(Color.green.opacity(0.2), width: 1)
+        .overlay(
+            RoundedRectangle(cornerRadius: 20)
+                .stroke(Color.green.opacity(0.2), lineWidth: 1)
+        )
     }
 }
 
@@ -302,10 +306,11 @@ struct InfoCard: View {
             VStack(alignment: .leading, spacing: 5) {
                 Text(title)
                     .font(.headline)
+                    .foregroundColor(Color("PrimaryText"))
                 
                 Text(description)
                     .font(.caption)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Color("SecondaryText"))
             }
             
             Spacer()

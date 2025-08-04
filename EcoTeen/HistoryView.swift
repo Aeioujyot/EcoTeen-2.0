@@ -68,10 +68,10 @@ struct HistoryListView: View {
                     .foregroundColor(.gray)
                 Text("No history yet")
                     .font(.title2)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Color("SecondaryText"))
                 Text("Start tracking your carbon footprint to see trends over time")
                     .font(.body)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Color("SecondaryText"))
                     .multilineTextAlignment(.center)
                     .padding(.horizontal)
             }
@@ -162,7 +162,7 @@ struct CategoryIcon: View {
                 .foregroundColor(color)
             Text("\(Int(value))%")
                 .font(.caption2)
-                .foregroundColor(.secondary)
+                .foregroundColor(Color("SecondaryText"))
         }
     }
 }
@@ -196,12 +196,12 @@ struct HistoryGraphView: View {
                             .foregroundColor(viewModel.getEmissionColor(for: monthlyAverage))
                         Text("kg CO₂/day")
                             .font(.subheadline)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(Color("SecondaryText"))
                             .padding(.bottom, 5)
                     }
                 }
                 .padding()
-                .background(Color.gray.opacity(0.1))
+                .background(Color("CardBackground"))
                 .cornerRadius(15)
                 
                 if !chartData.isEmpty {
@@ -246,7 +246,7 @@ struct HistoryGraphView: View {
                             }
                         }
                     }
-                    .background(Color.gray.opacity(0.05))
+                    .background(Color("CardBackground"))
                     .cornerRadius(15)
                     
                     CategoryBreakdownChart()
@@ -295,14 +295,14 @@ struct CategoryBreakdownChart: View {
                 .annotation(position: .trailing) {
                     Text("\(item.value, specifier: "%.2f")")
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Color("SecondaryText"))
                 }
             }
             .frame(height: 200)
             .chartXAxisLabel("kg CO₂/day")
         }
         .padding()
-        .background(Color.gray.opacity(0.05))
+        .background(Color("CardBackground"))
         .cornerRadius(15)
     }
 }

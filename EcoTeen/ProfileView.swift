@@ -14,6 +14,8 @@ struct ProfileView: View {
     @State private var isSyncingToBackend = false
     @State private var showingLogoutAlert = false
     @Environment(\.horizontalSizeClass) var horizontalSizeClass
+    @Environment(\.colorScheme) var colorScheme
+    @AppStorage("preferredColorScheme") private var preferredColorScheme = 0
     
     var body: some View {
         NavigationView {
@@ -34,13 +36,49 @@ struct ProfileView: View {
                         Text("My Profile")
                             .font(.largeTitle)
                             .bold()
+                            .foregroundColor(Color("PrimaryText"))
                         
                         Text("Keep your info updated for a personalized experience")
                             .font(.subheadline)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(Color("SecondaryText"))
                             .multilineTextAlignment(.center)
                     }
                     .padding(.top, 20)
+                    
+                    // Appearance Settings Section
+                    VStack(alignment: .leading, spacing: 20) {
+                        HStack {
+                            Image(systemName: "moon.circle.fill")
+                                .foregroundColor(.indigo)
+                                .font(.title3)
+                            Text("Appearance")
+                                .font(.headline)
+                                .bold()
+                                .foregroundColor(Color("PrimaryText"))
+                        }
+                        
+                        VStack(spacing: 15) {
+                            HStack {
+                                Text("Theme")
+                                    .font(.subheadline)
+                                    .foregroundColor(Color("PrimaryText"))
+                                Spacer()
+                                Picker("", selection: $preferredColorScheme) {
+                                    Label("System", systemImage: "iphone")
+                                        .tag(0)
+                                    Label("Light", systemImage: "sun.max.fill")
+                                        .tag(1)
+                                    Label("Dark", systemImage: "moon.fill")
+                                        .tag(2)
+                                }
+                                .pickerStyle(.menu)
+                                .tint(.green)
+                            }
+                        }
+                    }
+                    .padding()
+                    .background(Color("CardBackground"))
+                    .cornerRadius(16)
                     
                     // Personal Information Section
                     VStack(alignment: .leading, spacing: 20) {
@@ -78,7 +116,7 @@ struct ProfileView: View {
                         }
                     }
                     .padding()
-                    .background(Color.gray.opacity(0.05))
+                    .background(Color("CardBackground"))
                     .cornerRadius(16)
                     
                     // School Information Section
@@ -100,7 +138,7 @@ struct ProfileView: View {
                         )
                     }
                     .padding()
-                    .background(Color.gray.opacity(0.05))
+                    .background(Color("CardBackground"))
                     .cornerRadius(16)
                     
                     // Contact Information Section
@@ -124,7 +162,7 @@ struct ProfileView: View {
                         )
                     }
                     .padding()
-                    .background(Color.gray.opacity(0.05))
+                    .background(Color("CardBackground"))
                     .cornerRadius(16)
                     
                     // Account Section (if authenticated)
@@ -159,7 +197,7 @@ struct ProfileView: View {
                             }
                         }
                         .padding()
-                        .background(Color.gray.opacity(0.05))
+                        .background(Color("CardBackground"))
                         .cornerRadius(16)
                     }
                     
@@ -198,6 +236,7 @@ struct ProfileView: View {
                 .padding(.horizontal, 20)
             }
             .navigationBarHidden(true)
+            .background(Color("BackgroundColor").ignoresSafeArea())
             .alert("Profile Saved! 🎉", isPresented: $showingSaveAlert) {
                 Button("Awesome!", role: .cancel) { }
             } message: {
@@ -274,7 +313,7 @@ struct ProfileInputField: View {
                 .keyboardType(keyboardType)
         }
         .padding()
-        .background(Color.white.opacity(0.8))
+        .background(Color("CardBackground"))
         .cornerRadius(12)
     }
 }

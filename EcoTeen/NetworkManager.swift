@@ -7,126 +7,70 @@
 
 import Foundation
 import Combine
+import UIKit
 
 class NetworkManager: ObservableObject {
     static let shared = NetworkManager()
     
-    private let baseURL = "http://localhost:8000/api"
+    private let baseURL = "http://127.0.0.1:8000/api"
     private let session = URLSession.shared
     
-    @Published var isAuthenticated = false
+    @Published var isAuthenticated = true  // Always authenticated for anonymous mode
     @Published var currentUser: User?
     
-    private var authToken: String? {
-        get {
-            UserDefaults.standard.string(forKey: "auth_token")
-        }
-        set {
-            UserDefaults.standard.set(newValue, forKey: "auth_token")
-        }
-    }
-    
     private init() {
-        // Check if user is already authenticated
-        if let token = authToken, !token.isEmpty {
-            isAuthenticated = true
-            // Could fetch user details here if needed
-        }
+        // Anonymous mode - no authentication needed
     }
     
-    // MARK: - Authentication
+    // MARK: - Device ID Generation
+    
+    private func getDeviceId() -> String {
+        // Check if device ID is already stored
+        if let existingId = UserDefaults.standard.string(forKey: "anonymous_device_id") {
+            return existingId
+        }
+        
+        // Generate new device ID based on device characteristics
+        let vendorId = UIDevice.current.identifierForVendor?.uuidString ?? UUID().uuidString
+        let deviceModel = UIDevice.current.model
+        let systemVersion = UIDevice.current.systemVersion
+        
+        // Create a consistent but anonymous identifier
+        let combinedString = "\(vendorId)_\(deviceModel)_\(systemVersion)"
+        let deviceId = combinedString.hash.description
+        
+        // Store for future use
+        UserDefaults.standard.set(deviceId, forKey: "anonymous_device_id")
+        
+        return deviceId
+    }
+    
+    // MARK: - Anonymous Authentication (No-op functions for compatibility)
     
     func register(username: String, email: String, firstName: String, lastName: String, password: String) async throws -> AuthResponse {
-        let url = URL(string: "\(baseURL)/auth/register/")!
-        
-        let requestBody = RegisterRequest(
-            username: username,
-            email: email,
-            first_name: firstName,
-            last_name: lastName,
-            password: password,
-            password_confirm: password
-        )
-        
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try JSONEncoder().encode(requestBody)
-        
-        let (data, response) = try await session.data(for: request)
-        
-        guard let httpResponse = response as? HTTPURLResponse else {
-            throw NetworkError.invalidResponse
-        }
-        
-        if httpResponse.statusCode == 201 {
-            let authResponse = try JSONDecoder().decode(AuthResponse.self, from: data)
-            
-            // Store token and update auth state
-            authToken = authResponse.token
-            currentUser = authResponse.user
-            
-            await MainActor.run {
-                isAuthenticated = true
-            }
-            
-            return authResponse
-        } else {
-            let errorResponse = try? JSONDecoder().decode(ErrorResponse.self, from: data)
-            throw NetworkError.authenticationFailed(errorResponse?.error ?? "Registration failed")
-        }
+        // Return dummy success response for anonymous mode
+        let dummyUser = User(id: 1, username: username, email: email, first_name: firstName, last_name: lastName, date_joined: "2025-01-01")
+        return AuthResponse(user: dummyUser, token: "anonymous", message: "Anonymous mode - no registration needed")
     }
     
     func login(username: String, password: String) async throws -> LoginResponse {
-        let url = URL(string: "\(baseURL)/auth/login/")!
-        
-        let requestBody = LoginRequest(username: username, password: password)
-        
-        var request = URLRequest(url: url)
-        request.httpMethod = "POST"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.httpBody = try JSONEncoder().encode(requestBody)
-        
-        let (data, response) = try await session.data(for: request)
-        
-        guard let httpResponse = response as? HTTPURLResponse else {
-            throw NetworkError.invalidResponse
-        }
-        
-        if httpResponse.statusCode == 200 {
-            let loginResponse = try JSONDecoder().decode(LoginResponse.self, from: data)
-            
-            // Store token and update auth state
-            authToken = loginResponse.token
-            
-            await MainActor.run {
-                isAuthenticated = true
-            }
-            
-            return loginResponse
-        } else {
-            let errorResponse = try? JSONDecoder().decode(ErrorResponse.self, from: data)
-            throw NetworkError.authenticationFailed(errorResponse?.error ?? "Login failed")
-        }
+        // Return dummy success response for anonymous mode
+        return LoginResponse(token: "anonymous", user_id: 1, username: username, email: "anonymous@ecoteen.app")
     }
     
     func logout() {
-        authToken = nil
-        currentUser = nil
-        isAuthenticated = false
+        // No-op for anonymous mode
     }
     
-    // MARK: - Carbon Footprint API
+    // MARK: - Carbon Footprint API (Anonymous)
     
-    func submitCarbonFootprint(_ data: CarbonFootprintData) async throws -> CarbonFootprintResponse {
-        guard let token = authToken else {
-            throw NetworkError.notAuthenticated
-        }
+    func submitAnonymousCarbonFootprint(_ data: CarbonFootprintData, ageGroup: String = "") async throws -> AnonymousCarbonFootprintResponse {
+        let url = URL(string: "\(baseURL)/submit/")!
         
-        let url = URL(string: "\(baseURL)/footprints/create/")!
+        // Generate consistent device ID
+        let deviceId = getDeviceId()
         
-        let requestBody = CarbonFootprintRequest(
-            date: ISO8601DateFormatter().string(from: data.date).prefix(10).description, // YYYY-MM-DD format
+        let requestBody = AnonymousCarbonFootprintRequest(
             car_miles: data.carMiles,
             bus_miles: data.busMiles,
             screen_time_hours: data.screenTimeHours,
@@ -134,13 +78,14 @@ class NetworkManager: ObservableObject {
             meat_kg: data.meatKg,
             plastic_bottles_bags_cups: data.plasticBottlesBagsCups,
             plastic_utensils: data.plasticUtensils,
-            shower_minutes: data.showerMinutes
+            shower_minutes: data.showerMinutes,
+            age_group: ageGroup.isEmpty ? "16-18" : ageGroup,
+            device_id: deviceId
         )
         
         var request = URLRequest(url: url)
         request.httpMethod = "POST"
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.setValue("Token \(token)", forHTTPHeaderField: "Authorization")
         request.httpBody = try JSONEncoder().encode(requestBody)
         
         let (data, response) = try await session.data(for: request)
@@ -150,68 +95,89 @@ class NetworkManager: ObservableObject {
         }
         
         if httpResponse.statusCode == 201 {
-            return try JSONDecoder().decode(CarbonFootprintResponse.self, from: data)
+            return try JSONDecoder().decode(AnonymousCarbonFootprintResponse.self, from: data)
         } else {
             let errorResponse = try? JSONDecoder().decode(ErrorResponse.self, from: data)
             throw NetworkError.submissionFailed(errorResponse?.error ?? "Failed to submit carbon footprint")
         }
     }
     
-    // MARK: - Profile API
-    
-    func updateProfile(_ profile: Profile) async throws {
-        guard let token = authToken else {
-            throw NetworkError.notAuthenticated
-        }
+    // Legacy method for compatibility - redirects to anonymous submission
+    func submitCarbonFootprint(_ data: CarbonFootprintData) async throws -> CarbonFootprintResponse {
+        let anonymousResponse = try await submitAnonymousCarbonFootprint(data)
         
-        let url = URL(string: "\(baseURL)/user/profile/")!
-        
-        let requestBody = ProfileUpdateRequest(
-            name: profile.name,
-            age: profile.age,
-            grade: profile.grade,
-            school: profile.school,
-            email: profile.email
+        // Convert anonymous response to legacy format for compatibility
+        // Since we don't get the full footprint details back, we'll calculate them locally
+        let emissions = CarbonFootprintData.calculateEmissions(
+            carMiles: data.carMiles,
+            busMiles: data.busMiles,
+            screenTimeHours: data.screenTimeHours,
+            totalFoodKg: data.totalFoodKg,
+            meatKg: data.meatKg,
+            plasticBottlesBagsCups: data.plasticBottlesBagsCups,
+            plasticUtensils: data.plasticUtensils,
+            showerMinutes: data.showerMinutes
         )
         
-        var request = URLRequest(url: url)
-        request.httpMethod = "PUT"
-        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        request.setValue("Token \(token)", forHTTPHeaderField: "Authorization")
-        request.httpBody = try JSONEncoder().encode(requestBody)
+        let currentDate = ISO8601DateFormatter().string(from: Date())
         
-        let (_, response) = try await session.data(for: request)
+        let backendFootprint = BackendCarbonFootprint(
+            id: anonymousResponse.submission_id,
+            date: currentDate,
+            car_miles: data.carMiles,
+            bus_miles: data.busMiles,
+            screen_time_hours: data.screenTimeHours,
+            total_food_kg: data.totalFoodKg,
+            meat_kg: data.meatKg,
+            plastic_bottles_bags_cups: data.plasticBottlesBagsCups,
+            plastic_utensils: data.plasticUtensils,
+            shower_minutes: data.showerMinutes,
+            travel_emissions: emissions.travel,
+            digital_emissions: emissions.digital,
+            diet_emissions: emissions.diet,
+            plastic_emissions: emissions.plastic,
+            water_emissions: emissions.water,
+            total_daily_emissions: anonymousResponse.total_daily_emissions,
+            total_annual_emissions: anonymousResponse.total_daily_emissions * 365,
+            travel_percentage: (emissions.travel / anonymousResponse.total_daily_emissions) * 100,
+            digital_percentage: (emissions.digital / anonymousResponse.total_daily_emissions) * 100,
+            diet_percentage: (emissions.diet / anonymousResponse.total_daily_emissions) * 100,
+            plastic_percentage: (emissions.plastic / anonymousResponse.total_daily_emissions) * 100,
+            water_percentage: (emissions.water / anonymousResponse.total_daily_emissions) * 100,
+            impact_level: anonymousResponse.impact_level,
+            created_at: currentDate,
+            updated_at: currentDate
+        )
         
-        guard let httpResponse = response as? HTTPURLResponse else {
-            throw NetworkError.invalidResponse
-        }
-        
-        if httpResponse.statusCode != 200 {
-            throw NetworkError.submissionFailed("Failed to update profile")
-        }
+        return CarbonFootprintResponse(
+            footprint: backendFootprint,
+            message: anonymousResponse.message
+        )
+    }
+    
+    // MARK: - Profile API (Anonymous - stored locally only)
+    
+    func updateProfile(_ profile: Profile) async throws {
+        // Store profile locally only in anonymous mode
+        // Could save to UserDefaults if needed
     }
     
     func fetchUserStats() async throws -> UserStats {
-        guard let token = authToken else {
-            throw NetworkError.notAuthenticated
-        }
-        
-        let url = URL(string: "\(baseURL)/user/stats/")!
-        
-        var request = URLRequest(url: url)
-        request.setValue("Token \(token)", forHTTPHeaderField: "Authorization")
-        
-        let (data, response) = try await session.data(for: request)
-        
-        guard let httpResponse = response as? HTTPURLResponse else {
-            throw NetworkError.invalidResponse
-        }
-        
-        if httpResponse.statusCode == 200 {
-            return try JSONDecoder().decode(UserStats.self, from: data)
-        } else {
-            throw NetworkError.fetchFailed("Failed to fetch user stats")
-        }
+        // Return dummy stats for anonymous mode
+        return UserStats(
+            avg_daily_emissions: 8.5,
+            avg_travel_emissions: 3.2,
+            avg_digital_emissions: 0.8,
+            avg_diet_emissions: 3.5,
+            avg_plastic_emissions: 0.6,
+            avg_water_emissions: 0.4,
+            total_calculations: 15,
+            best_daily_score: 5.2,
+            worst_daily_score: 12.8,
+            recent_avg_emissions: 7.9,
+            trend_direction: "improving",
+            last_updated: "2025-08-02"
+        )
     }
 }
 
@@ -326,11 +292,53 @@ struct ErrorResponse: Codable {
     let details: [String: [String]]?
 }
 
+// MARK: - Anonymous Submission Models
+
+struct AnonymousCarbonFootprintRequest: Codable {
+    let car_miles: Double
+    let bus_miles: Double
+    let screen_time_hours: Double
+    let total_food_kg: Double
+    let meat_kg: Double
+    let plastic_bottles_bags_cups: Int
+    let plastic_utensils: Int
+    let shower_minutes: Double
+    let age_group: String
+    let device_id: String
+}
+
+struct AnonymousCarbonFootprintResponse: Codable {
+    let message: String
+    let submission_id: String
+    let total_daily_emissions: Double
+    let impact_level: String
+    let updated: Bool?  // Optional field to indicate if this was an update vs new submission
+}
+
+struct AnonymousCarbonFootprint: Codable {
+    let id: String
+    let submission_date: String
+    let car_miles: Double
+    let bus_miles: Double
+    let screen_time_hours: Double
+    let total_food_kg: Double
+    let meat_kg: Double
+    let plastic_bottles_bags_cups: Int
+    let plastic_utensils: Int
+    let shower_minutes: Double
+    let travel_emissions: Double
+    let digital_emissions: Double
+    let diet_emissions: Double
+    let plastic_emissions: Double
+    let water_emissions: Double
+    let total_daily_emissions: Double
+    let impact_level: String
+    let age_group: String
+}
+
 enum NetworkError: Error, LocalizedError {
     case invalidURL
     case invalidResponse
-    case notAuthenticated
-    case authenticationFailed(String)
     case submissionFailed(String)
     case fetchFailed(String)
     case decodingError
@@ -341,10 +349,6 @@ enum NetworkError: Error, LocalizedError {
             return "Invalid URL"
         case .invalidResponse:
             return "Invalid response from server"
-        case .notAuthenticated:
-            return "Not authenticated. Please log in."
-        case .authenticationFailed(let message):
-            return "Authentication failed: \(message)"
         case .submissionFailed(let message):
             return "Submission failed: \(message)"
         case .fetchFailed(let message):

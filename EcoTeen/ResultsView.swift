@@ -28,7 +28,7 @@ struct ResultsView: View {
                         
                         Text("\(result.annualEmissions, specifier: "%.0f") kg CO₂/year")
                             .font(.title2)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(Color("SecondaryText"))
                         
                         Text("Impact Level: \(result.impactLevel)")
                             .font(.headline)
@@ -55,7 +55,7 @@ struct ResultsView: View {
                         ProgressBar(label: "Water", percentage: result.waterPercentage, color: .cyan)
                     }
                     .padding()
-                    .background(Color.gray.opacity(0.1))
+                    .background(Color("CardBackground"))
                     .cornerRadius(15)
                     .padding(.horizontal)
                     
@@ -98,8 +98,8 @@ struct ResultsView: View {
                             Text("Calculate Again")
                                 .frame(maxWidth: .infinity)
                                 .padding()
-                                .background(Color.gray.opacity(0.3))
-                                .foregroundColor(.primary)
+                                .background(Color("CardBackground"))
+                                .foregroundColor(Color("PrimaryText"))
                                 .cornerRadius(10)
                         }
                     }
@@ -146,13 +146,13 @@ struct ProgressBar: View {
                 Spacer()
                 Text("\(Int(percentage))%")
                     .font(.caption)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Color("SecondaryText"))
             }
             
             GeometryReader { geometry in
                 ZStack(alignment: .leading) {
                     Rectangle()
-                        .foregroundColor(Color.gray.opacity(0.2))
+                        .foregroundColor(Color("CardBackground"))
                         .frame(height: 10)
                         .cornerRadius(5)
                     
@@ -206,7 +206,7 @@ struct BackendSyncStatusView: View {
                         .fontWeight(.semibold)
                     Text(message)
                         .font(.caption2)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Color("SecondaryText"))
                 }
                 Spacer()
             }

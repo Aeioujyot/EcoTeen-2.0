@@ -96,6 +96,28 @@ struct CarbonFootprintData: Codable {
         guard totalDailyEmissions > 0 else { return 0 }
         return (waterEmissions / totalDailyEmissions) * 100
     }
+    
+    // Static method for calculating emissions from individual values
+    static func calculateEmissions(
+        carMiles: Double,
+        busMiles: Double,
+        screenTimeHours: Double,
+        totalFoodKg: Double,
+        meatKg: Double,
+        plasticBottlesBagsCups: Int,
+        plasticUtensils: Int,
+        showerMinutes: Double
+    ) -> (travel: Double, digital: Double, diet: Double, plastic: Double, water: Double) {
+        
+        let travel = (carMiles * carEmissionFactor) + (busMiles * busEmissionFactor)
+        let digital = screenTimeHours * screenTimeEmissionFactor
+        let nonMeatFood = totalFoodKg - meatKg
+        let diet = (nonMeatFood * foodEmissionFactor) + (meatKg * meatEmissionFactor)
+        let plastic = Double(plasticBottlesBagsCups) * plasticItemEmissionFactor + Double(plasticUtensils) * plasticUtensilEmissionFactor
+        let water = showerMinutes * waterEmissionFactor
+        
+        return (travel: travel, digital: digital, diet: diet, plastic: plastic, water: water)
+    }
 }
 
 struct CarbonFootprintResult: Codable {

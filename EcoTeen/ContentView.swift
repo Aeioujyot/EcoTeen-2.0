@@ -57,6 +57,7 @@ struct ContentView: View {
         }
         .accentColor(.green)
         .environmentObject(viewModel)
+        .background(Color("BackgroundColor"))
     }
     
     var iPadLayout: some View {
@@ -78,6 +79,7 @@ struct ContentView: View {
         .navigationSplitViewStyle(.prominentDetail)
         .accentColor(.green)
         .environmentObject(viewModel)
+        .background(Color("BackgroundColor"))
     }
     
     var iPadTabBarLayout: some View {
@@ -114,6 +116,7 @@ struct ContentView: View {
         }
         .accentColor(.green)
         .environmentObject(viewModel)
+        .background(Color("BackgroundColor"))
     }
     
     var sidebarContent: some View {

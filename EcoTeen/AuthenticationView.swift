@@ -50,7 +50,7 @@ struct LoginView: View {
                         
                         Text("Continue your eco-friendly journey")
                             .font(.headline)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(Color("SecondaryText"))
                             .multilineTextAlignment(.center)
                     }
                     .padding(.top, 40)
@@ -110,7 +110,7 @@ struct LoginView: View {
                     // Registration Link
                     VStack(spacing: 15) {
                         Text("Don't have an account?")
-                            .foregroundColor(.secondary)
+                            .foregroundColor(Color("SecondaryText"))
                         
                         Button(action: {
                             showingRegistration = true
@@ -184,7 +184,7 @@ struct RegistrationView: View {
                         
                         Text("Start tracking your carbon footprint today")
                             .font(.subheadline)
-                            .foregroundColor(.secondary)
+                            .foregroundColor(Color("SecondaryText"))
                             .multilineTextAlignment(.center)
                     }
                     .padding(.top, 20)

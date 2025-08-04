@@ -123,8 +123,8 @@ struct CategoryChip: View {
                 .font(.subheadline)
                 .padding(.horizontal, 20)
                 .padding(.vertical, 10)
-                .background(isSelected ? Color.green : Color.gray.opacity(0.2))
-                .foregroundColor(isSelected ? .white : .primary)
+                .background(isSelected ? Color.green : Color("CardBackground"))
+                .foregroundColor(isSelected ? .white : Color("PrimaryText"))
                 .cornerRadius(20)
         }
     }
@@ -148,7 +148,7 @@ struct TipCard: View {
                     
                     Text(tip.category)
                         .font(.caption)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(Color("SecondaryText"))
                         .padding(.horizontal, 10)
                         .padding(.vertical, 2)
                         .background(Color.green.opacity(0.2))
@@ -164,13 +164,13 @@ struct TipCard: View {
             if isExpanded {
                 Text(tip.description)
                     .font(.body)
-                    .foregroundColor(.secondary)
+                    .foregroundColor(Color("SecondaryText"))
                     .padding(.leading, 50)
                     .transition(.opacity)
             }
         }
         .padding()
-        .background(Color.gray.opacity(0.1))
+        .background(Color("CardBackground"))
         .cornerRadius(15)
         .onTapGesture {
             withAnimation(.spring()) {
