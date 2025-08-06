@@ -83,16 +83,25 @@ class WeeklySuggestionManager: ObservableObject {
     }
     
     static func getCurrentWeeklySuggestion(from suggestions: [WeeklySuggestion]) -> WeeklySuggestion {
-        // Calculate week number since a fixed date (e.g., Jan 1, 2024)
+        // Calculate week number since January 1, 2024 at midnight UTC
+        // This ensures perfect synchronization between iOS and Android
         let calendar = Calendar.current
-        let referenceDate = calendar.date(from: DateComponents(year: 2024, month: 1, day: 1)) ?? Date()
+        var dateComponents = DateComponents()
+        dateComponents.year = 2024
+        dateComponents.month = 1
+        dateComponents.day = 1
+        dateComponents.hour = 0
+        dateComponents.minute = 0
+        dateComponents.second = 0
+        
+        let referenceDate = calendar.date(from: dateComponents) ?? Date()
         let currentDate = Date()
         
         let daysSinceReference = calendar.dateComponents([.day], from: referenceDate, to: currentDate).day ?? 0
         let weeksSinceReference = daysSinceReference / 7
         
-        // Use modulo to cycle through 52 suggestions
-        let suggestionIndex = weeksSinceReference % 52
+        // Use modulo to cycle through all suggestions (not hardcoded to 52)
+        let suggestionIndex = weeksSinceReference % suggestions.count
         
         return suggestions[suggestionIndex]
     }

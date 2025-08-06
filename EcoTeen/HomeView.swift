@@ -17,22 +17,21 @@ struct HomeView: View {
         NavigationView {
             ScrollView {
                 VStack(spacing: 20) {
-                    VStack(spacing: 15) {
+                    VStack(spacing: DeviceScale.isPad ? 25 : 15) {
                         Image(systemName: "leaf.circle.fill")
-                            .font(.system(size: 80))
+                            .font(.system(size: DeviceScale.largeIconSize))
                             .foregroundColor(.green)
                         
                         Text("Welcome to EcoTeen!")
-                            .font(.largeTitle)
-                            .bold()
+                            .font(.system(size: DeviceScale.largeTitleSize, weight: .bold))
                         
                         Text("Track your carbon footprint and help save the planet")
-                            .font(.headline)
+                            .font(.system(size: DeviceScale.headlineSize))
                             .foregroundColor(.secondary)
                             .multilineTextAlignment(.center)
-                            .padding(.horizontal)
+                            .padding(.horizontal, DeviceScale.mediumPadding)
                     }
-                    .padding(.top, 20)
+                    .padding(.top, DeviceScale.largePadding)
                     
                     // Weekly Suggestion Section
                     WeeklySuggestionCard(suggestion: suggestionManager.currentSuggestion)
@@ -73,19 +72,19 @@ struct HomeView: View {
                     }
                     .padding(.horizontal)
                     
-                    VStack(spacing: 10) {
+                    VStack(spacing: DeviceScale.isPad ? 15 : 10) {
                         Text("Did You Know?")
-                            .font(.headline)
+                            .font(.system(size: DeviceScale.headlineSize, weight: .semibold))
                         
-                        Text("The average teenager produces about 4,000 kg of CO₂ per year. Let's work together to reduce this!")
-                            .font(.body)
+                        Text("The average teenager produces about 4,500 kg of CO₂ per year. Let's work together to reduce this!")
+                            .font(.system(size: DeviceScale.bodySize))
                             .multilineTextAlignment(.center)
-                            .padding(.horizontal)
+                            .padding(.horizontal, DeviceScale.mediumPadding)
                             .foregroundColor(.secondary)
                     }
-                    .padding()
+                    .padding(DeviceScale.mediumPadding)
                     .background(Color.green.opacity(0.1))
-                    .cornerRadius(15)
+                    .cornerRadius(DeviceScale.isPad ? 20 : 15)
                     .padding(.horizontal)
                     
                     Spacer(minLength: 50)
@@ -94,6 +93,7 @@ struct HomeView: View {
             .navigationBarHidden(true)
             .background(Color("BackgroundColor"))
         }
+        .navigationViewStyle(StackNavigationViewStyle())
     }
 }
 
@@ -110,17 +110,18 @@ struct RecentFootprintCard: View {
     }
     
     var body: some View {
-        VStack(spacing: 15) {
+        VStack(spacing: DeviceScale.isPad ? 20 : 15) {
             HStack {
                 VStack(alignment: .leading, spacing: 5) {
                     Text("Your Recent Footprint")
-                        .font(.headline)
+                        .font(.system(size: DeviceScale.headlineSize, weight: .semibold))
                     Text(dateFormatter.string(from: result.date))
-                        .font(.caption)
+                        .font(.system(size: DeviceScale.captionSize))
                         .foregroundColor(.secondary)
                 }
                 Spacer()
                 Image(systemName: "leaf.fill")
+                    .font(.system(size: DeviceScale.mediumIconSize))
                     .foregroundColor(.green)
             }
             
@@ -613,6 +614,9 @@ struct ImprovementTipCard: View {
         .padding()
         .background(Color.green.opacity(0.05))
         .cornerRadius(15)
-        .border(Color.green.opacity(0.2), width: 1)
+        .overlay(
+            RoundedRectangle(cornerRadius: 15)
+                .stroke(Color.green.opacity(0.2), lineWidth: 1)
+        )
     }
 }

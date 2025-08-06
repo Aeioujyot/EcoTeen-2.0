@@ -9,10 +9,7 @@ import SwiftUI
 
 struct ProfileView: View {
     @StateObject private var profileViewModel = ProfileViewModel()
-    @StateObject private var networkManager = NetworkManager.shared
     @State private var showingSaveAlert = false
-    @State private var isSyncingToBackend = false
-    @State private var showingLogoutAlert = false
     @Environment(\.horizontalSizeClass) var horizontalSizeClass
     @Environment(\.colorScheme) var colorScheme
     @AppStorage("preferredColorScheme") private var preferredColorScheme = 0
@@ -26,20 +23,19 @@ struct ProfileView: View {
                         ZStack {
                             Circle()
                                 .foregroundColor(Color.green.opacity(0.2))
-                                .frame(width: 120, height: 120)
+                                .frame(width: DeviceScale.isPad ? 180 : 120, height: DeviceScale.isPad ? 180 : 120)
                             
                             Image(systemName: "person.circle.fill")
-                                .font(.system(size: 80))
+                                .font(.system(size: DeviceScale.isPad ? 120 : 80))
                                 .foregroundColor(.green)
                         }
                         
                         Text("My Profile")
-                            .font(.largeTitle)
-                            .bold()
+                            .font(.system(size: DeviceScale.largeTitleSize, weight: .bold))
                             .foregroundColor(Color("PrimaryText"))
                         
                         Text("Keep your info updated for a personalized experience")
-                            .font(.subheadline)
+                            .font(.system(size: DeviceScale.bodySize))
                             .foregroundColor(Color("SecondaryText"))
                             .multilineTextAlignment(.center)
                     }
@@ -50,17 +46,16 @@ struct ProfileView: View {
                         HStack {
                             Image(systemName: "moon.circle.fill")
                                 .foregroundColor(.indigo)
-                                .font(.title3)
+                                .font(.system(size: DeviceScale.isPad ? 26 : 20))
                             Text("Appearance")
-                                .font(.headline)
-                                .bold()
+                                .font(.system(size: DeviceScale.headlineSize, weight: .bold))
                                 .foregroundColor(Color("PrimaryText"))
                         }
                         
                         VStack(spacing: 15) {
                             HStack {
                                 Text("Theme")
-                                    .font(.subheadline)
+                                    .font(.system(size: DeviceScale.bodySize))
                                     .foregroundColor(Color("PrimaryText"))
                                 Spacer()
                                 Picker("", selection: $preferredColorScheme) {
@@ -76,19 +71,18 @@ struct ProfileView: View {
                             }
                         }
                     }
-                    .padding()
+                    .padding(DeviceScale.mediumPadding)
                     .background(Color("CardBackground"))
-                    .cornerRadius(16)
+                    .cornerRadius(DeviceScale.isPad ? 20 : 16)
                     
                     // Personal Information Section
                     VStack(alignment: .leading, spacing: 20) {
                         HStack {
                             Image(systemName: "person.fill")
                                 .foregroundColor(.green)
-                                .font(.title3)
+                                .font(.system(size: DeviceScale.isPad ? 26 : 20))
                             Text("Personal Info")
-                                .font(.headline)
-                                .bold()
+                                .font(.system(size: DeviceScale.headlineSize, weight: .bold))
                         }
                         
                         VStack(spacing: 15) {
@@ -115,19 +109,18 @@ struct ProfileView: View {
                             )
                         }
                     }
-                    .padding()
+                    .padding(DeviceScale.mediumPadding)
                     .background(Color("CardBackground"))
-                    .cornerRadius(16)
+                    .cornerRadius(DeviceScale.isPad ? 20 : 16)
                     
                     // School Information Section
                     VStack(alignment: .leading, spacing: 20) {
                         HStack {
                             Image(systemName: "building.2.fill")
                                 .foregroundColor(.teal)
-                                .font(.title3)
+                                .font(.system(size: DeviceScale.isPad ? 26 : 20))
                             Text("School Info")
-                                .font(.headline)
-                                .bold()
+                                .font(.system(size: DeviceScale.headlineSize, weight: .bold))
                         }
                         
                         ProfileInputField(
@@ -137,19 +130,18 @@ struct ProfileView: View {
                             text: $profileViewModel.profile.school
                         )
                     }
-                    .padding()
+                    .padding(DeviceScale.mediumPadding)
                     .background(Color("CardBackground"))
-                    .cornerRadius(16)
+                    .cornerRadius(DeviceScale.isPad ? 20 : 16)
                     
                     // Contact Information Section
                     VStack(alignment: .leading, spacing: 20) {
                         HStack {
                             Image(systemName: "envelope.fill")
                                 .foregroundColor(.green)
-                                .font(.title3)
+                                .font(.system(size: DeviceScale.isPad ? 26 : 20))
                             Text("Contact Info")
-                                .font(.headline)
-                                .bold()
+                                .font(.system(size: DeviceScale.headlineSize, weight: .bold))
                         }
                         
                         ProfileInputField(
@@ -161,63 +153,21 @@ struct ProfileView: View {
                             autocapitalization: .never
                         )
                     }
-                    .padding()
+                    .padding(DeviceScale.mediumPadding)
                     .background(Color("CardBackground"))
-                    .cornerRadius(16)
+                    .cornerRadius(DeviceScale.isPad ? 20 : 16)
                     
-                    // Account Section (if authenticated)
-                    if networkManager.isAuthenticated {
-                        VStack(alignment: .leading, spacing: 20) {
-                            HStack {
-                                Image(systemName: "icloud.fill")
-                                    .foregroundColor(.blue)
-                                    .font(.title3)
-                                Text("Account")
-                                    .font(.headline)
-                                    .bold()
-                            }
-                            
-                            VStack(spacing: 15) {
-                                HStack {
-                                    Image(systemName: "checkmark.circle.fill")
-                                        .foregroundColor(.green)
-                                    Text("Data syncing to cloud")
-                                        .font(.subheadline)
-                                    Spacer()
-                                }
-                                
-                                Button("Sign Out") {
-                                    showingLogoutAlert = true
-                                }
-                                .frame(maxWidth: .infinity)
-                                .padding()
-                                .background(Color.red.opacity(0.1))
-                                .foregroundColor(.red)
-                                .cornerRadius(12)
-                            }
-                        }
-                        .padding()
-                        .background(Color("CardBackground"))
-                        .cornerRadius(16)
-                    }
                     
                     // Save Button
                     Button(action: saveProfile) {
                         HStack {
-                            if isSyncingToBackend {
-                                ProgressView()
-                                    .scaleEffect(0.8)
-                                    .foregroundColor(.white)
-                            } else {
-                                Image(systemName: "checkmark.circle.fill")
-                                    .font(.title3)
-                            }
-                            Text(networkManager.isAuthenticated ? "Save & Sync Profile" : "Save Profile")
-                                .font(.headline)
-                                .bold()
+                            Image(systemName: "checkmark.circle.fill")
+                                .font(.system(size: DeviceScale.isPad ? 26 : 20))
+                            Text("Save Profile")
+                                .font(.system(size: DeviceScale.headlineSize, weight: .bold))
                         }
                         .frame(maxWidth: .infinity)
-                        .padding()
+                        .padding(DeviceScale.mediumPadding)
                         .background(
                             LinearGradient(
                                 colors: [Color.green, Color.teal],
@@ -226,9 +176,8 @@ struct ProfileView: View {
                             )
                         )
                         .foregroundColor(.white)
-                        .cornerRadius(16)
+                        .cornerRadius(DeviceScale.isPad ? 20 : 16)
                     }
-                    .disabled(isSyncingToBackend)
                     .padding(.top, 10)
                     
                     Spacer(minLength: 30)
@@ -242,43 +191,13 @@ struct ProfileView: View {
             } message: {
                 Text("Your profile has been updated successfully!")
             }
-            .alert("Sign Out", isPresented: $showingLogoutAlert) {
-                Button("Cancel", role: .cancel) { }
-                Button("Sign Out", role: .destructive) {
-                    networkManager.logout()
-                }
-            } message: {
-                Text("Are you sure you want to sign out? Your local data will remain on this device.")
-            }
         }
+        .navigationViewStyle(StackNavigationViewStyle())
     }
     
     private func saveProfile() {
         profileViewModel.saveProfile()
-        
-        // Sync to backend if authenticated
-        if networkManager.isAuthenticated {
-            isSyncingToBackend = true
-            
-            Task {
-                do {
-                    try await networkManager.updateProfile(profileViewModel.profile)
-                    
-                    await MainActor.run {
-                        isSyncingToBackend = false
-                        showingSaveAlert = true
-                    }
-                } catch {
-                    await MainActor.run {
-                        isSyncingToBackend = false
-                        showingSaveAlert = true // Still show success for local save
-                    }
-                }
-            }
-        } else {
-            showingSaveAlert = true
-        }
-        
+        showingSaveAlert = true
         hideKeyboard()
     }
     
@@ -300,20 +219,20 @@ struct ProfileInputField: View {
             ZStack {
                 Circle()
                     .foregroundColor(iconColor.opacity(0.1))
-                    .frame(width: 40, height: 40)
+                    .frame(width: DeviceScale.isPad ? 60 : 40, height: DeviceScale.isPad ? 60 : 40)
                 
                 Image(systemName: icon)
                     .foregroundColor(iconColor)
-                    .font(.system(size: 18))
+                    .font(.system(size: DeviceScale.isPad ? 26 : 18))
             }
             
             TextField(placeholder, text: $text)
-                .font(.body)
+                .font(.system(size: DeviceScale.bodySize))
                 .textInputAutocapitalization(autocapitalization)
                 .keyboardType(keyboardType)
         }
-        .padding()
+        .padding(DeviceScale.mediumPadding)
         .background(Color("CardBackground"))
-        .cornerRadius(12)
+        .cornerRadius(DeviceScale.isPad ? 16 : 12)
     }
 }

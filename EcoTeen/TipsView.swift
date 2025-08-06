@@ -72,7 +72,7 @@ struct TipsView: View {
                             )
                         }
                     }
-                    .padding()
+                    .padding(DeviceScale.mediumPadding)
                 }
                 
                 ScrollView {
@@ -87,7 +87,7 @@ struct TipsView: View {
                                 TipCard(tip: tip)
                             }
                         }
-                        .padding()
+                        .padding(DeviceScale.mediumPadding)
                     } else {
                         // iPhone layout with list
                         LazyVStack(spacing: 15) {
@@ -95,12 +95,14 @@ struct TipsView: View {
                                 TipCard(tip: tip)
                             }
                         }
-                        .padding()
+                        .padding(DeviceScale.mediumPadding)
                     }
                 }
             }
             .navigationTitle("Eco Tips")
+            .navigationBarTitleDisplayMode(DeviceScale.isPad ? .large : .automatic)
         }
+        .navigationViewStyle(StackNavigationViewStyle())
     }
 }
 
@@ -120,9 +122,9 @@ struct CategoryChip: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.subheadline)
-                .padding(.horizontal, 20)
-                .padding(.vertical, 10)
+                .font(.system(size: DeviceScale.bodySize))
+                .padding(.horizontal, DeviceScale.isPad ? 30 : 20)
+                .padding(.vertical, DeviceScale.isPad ? 15 : 10)
                 .background(isSelected ? Color.green : Color("CardBackground"))
                 .foregroundColor(isSelected ? .white : Color("PrimaryText"))
                 .cornerRadius(20)
@@ -138,21 +140,21 @@ struct TipCard: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Image(systemName: tip.icon)
-                    .font(.title2)
+                    .font(.system(size: DeviceScale.isPad ? 32 : 22))
                     .foregroundColor(.green)
-                    .frame(width: 40)
+                    .frame(width: DeviceScale.isPad ? 60 : 40)
                 
                 VStack(alignment: .leading, spacing: 5) {
                     Text(tip.title)
-                        .font(.headline)
+                        .font(.system(size: DeviceScale.headlineSize, weight: .semibold))
                     
                     Text(tip.category)
-                        .font(.caption)
+                        .font(.system(size: DeviceScale.captionSize))
                         .foregroundColor(Color("SecondaryText"))
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 2)
+                        .padding(.horizontal, DeviceScale.isPad ? 15 : 10)
+                        .padding(.vertical, DeviceScale.isPad ? 4 : 2)
                         .background(Color.green.opacity(0.2))
-                        .cornerRadius(10)
+                        .cornerRadius(DeviceScale.isPad ? 15 : 10)
                 }
                 
                 Spacer()
@@ -163,15 +165,15 @@ struct TipCard: View {
             
             if isExpanded {
                 Text(tip.description)
-                    .font(.body)
+                    .font(.system(size: DeviceScale.bodySize))
                     .foregroundColor(Color("SecondaryText"))
-                    .padding(.leading, 50)
+                    .padding(.leading, DeviceScale.isPad ? 75 : 50)
                     .transition(.opacity)
             }
         }
-        .padding()
+        .padding(DeviceScale.mediumPadding)
         .background(Color("CardBackground"))
-        .cornerRadius(15)
+        .cornerRadius(DeviceScale.isPad ? 20 : 15)
         .onTapGesture {
             withAnimation(.spring()) {
                 isExpanded.toggle()

@@ -21,7 +21,7 @@ struct HistoryView: View {
                     Text("Graph").tag(1)
                 }
                 .pickerStyle(SegmentedPickerStyle())
-                .padding()
+                .padding(DeviceScale.mediumPadding)
                 
                 if selectedView == 0 {
                     HistoryListView()
@@ -44,6 +44,7 @@ struct HistoryView: View {
                 }
             }
         }
+        .navigationViewStyle(StackNavigationViewStyle())
     }
 }
 
@@ -64,18 +65,18 @@ struct HistoryListView: View {
         if viewModel.savedResults.isEmpty {
             VStack(spacing: 20) {
                 Image(systemName: "chart.line.uptrend.xyaxis")
-                    .font(.system(size: 60))
+                    .font(.system(size: DeviceScale.isPad ? 90 : 60))
                     .foregroundColor(.gray)
                 Text("No history yet")
-                    .font(.title2)
+                    .font(.system(size: DeviceScale.titleSize, weight: .semibold))
                     .foregroundColor(Color("SecondaryText"))
                 Text("Start tracking your carbon footprint to see trends over time")
-                    .font(.body)
+                    .font(.system(size: DeviceScale.bodySize))
                     .foregroundColor(Color("SecondaryText"))
                     .multilineTextAlignment(.center)
                     .padding(.horizontal)
             }
-            .padding()
+            .padding(DeviceScale.mediumPadding)
         } else {
             List {
                 ForEach(groupedResults, id: \.key) { month, results in
@@ -106,18 +107,18 @@ struct HistoryRowView: View {
             HStack {
                 VStack(alignment: .leading) {
                     Text(dateFormatter.string(from: result.date))
-                        .font(.headline)
+                        .font(.system(size: DeviceScale.headlineSize, weight: .semibold))
                     Text("\(result.dailyEmissions, specifier: "%.1f") kg CO₂")
-                        .font(.subheadline)
+                        .font(.system(size: DeviceScale.bodySize))
                         .foregroundColor(viewModel.getEmissionColor(for: result.dailyEmissions))
                 }
                 
                 Spacer()
                 
                 Text(result.impactLevel)
-                    .font(.caption)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
+                    .font(.system(size: DeviceScale.captionSize))
+                    .padding(.horizontal, DeviceScale.isPad ? 18 : 12)
+                    .padding(.vertical, DeviceScale.isPad ? 9 : 6)
                     .background(backgroundColorForImpact(result.impactLevel))
                     .foregroundColor(.white)
                     .cornerRadius(15)
@@ -158,10 +159,10 @@ struct CategoryIcon: View {
     var body: some View {
         VStack(spacing: 4) {
             Image(systemName: icon)
-                .font(.system(size: 20))
+                .font(.system(size: DeviceScale.isPad ? 30 : 20))
                 .foregroundColor(color)
             Text("\(Int(value))%")
-                .font(.caption2)
+                .font(.system(size: DeviceScale.isPad ? 14 : 11))
                 .foregroundColor(Color("SecondaryText"))
         }
     }
@@ -188,26 +189,25 @@ struct HistoryGraphView: View {
             VStack(alignment: .leading, spacing: 20) {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("Monthly Average")
-                        .font(.headline)
+                        .font(.system(size: DeviceScale.headlineSize, weight: .semibold))
                     HStack(alignment: .bottom, spacing: 5) {
                         Text("\(monthlyAverage, specifier: "%.1f")")
-                            .font(.largeTitle)
-                            .bold()
+                            .font(.system(size: DeviceScale.isPad ? 52 : 34, weight: .bold))
                             .foregroundColor(viewModel.getEmissionColor(for: monthlyAverage))
                         Text("kg CO₂/day")
-                            .font(.subheadline)
+                            .font(.system(size: DeviceScale.bodySize))
                             .foregroundColor(Color("SecondaryText"))
                             .padding(.bottom, 5)
                     }
                 }
-                .padding()
+                .padding(DeviceScale.mediumPadding)
                 .background(Color("CardBackground"))
-                .cornerRadius(15)
+                .cornerRadius(DeviceScale.isPad ? 20 : 15)
                 
                 if !chartData.isEmpty {
                     VStack(alignment: .leading, spacing: 10) {
                         Text("Daily Trends")
-                            .font(.headline)
+                            .font(.system(size: DeviceScale.headlineSize, weight: .semibold))
                             .padding(.horizontal)
                         
                         Chart(chartData, id: \.date) { dataPoint in
@@ -231,8 +231,8 @@ struct HistoryGraphView: View {
                             )
                             .foregroundStyle(.green)
                         }
-                        .frame(height: 250)
-                        .padding()
+                        .frame(height: DeviceScale.isPad ? 375 : 250)
+                        .padding(DeviceScale.mediumPadding)
                         .chartYAxisLabel("kg CO₂", position: .leading)
                         .chartXAxis {
                             AxisMarks(values: .automatic(desiredCount: 5)) { value in
@@ -247,14 +247,15 @@ struct HistoryGraphView: View {
                         }
                     }
                     .background(Color("CardBackground"))
-                    .cornerRadius(15)
+                    .cornerRadius(DeviceScale.isPad ? 20 : 15)
                     
                     CategoryBreakdownChart()
                         .padding(.top)
                 }
             }
-            .padding()
+            .padding(DeviceScale.mediumPadding)
         }
+        .navigationViewStyle(StackNavigationViewStyle())
     }
 }
 
@@ -284,7 +285,7 @@ struct CategoryBreakdownChart: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("Category Breakdown (30-day avg)")
-                .font(.headline)
+                .font(.system(size: DeviceScale.headlineSize, weight: .semibold))
             
             Chart(categoryAverages, id: \.category) { item in
                 BarMark(
@@ -294,15 +295,15 @@ struct CategoryBreakdownChart: View {
                 .foregroundStyle(item.color)
                 .annotation(position: .trailing) {
                     Text("\(item.value, specifier: "%.2f")")
-                        .font(.caption)
+                        .font(.system(size: DeviceScale.captionSize))
                         .foregroundColor(Color("SecondaryText"))
                 }
             }
-            .frame(height: 200)
+            .frame(height: DeviceScale.isPad ? 300 : 200)
             .chartXAxisLabel("kg CO₂/day")
         }
-        .padding()
+        .padding(DeviceScale.mediumPadding)
         .background(Color("CardBackground"))
-        .cornerRadius(15)
+        .cornerRadius(DeviceScale.isPad ? 20 : 15)
     }
 }

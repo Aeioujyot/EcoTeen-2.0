@@ -11,13 +11,15 @@ import SwiftUI
 struct EcoTeenApp: App {
     @StateObject private var notificationManager = NotificationManager.shared
     @AppStorage("preferredColorScheme") private var preferredColorScheme = 0
+    @State private var selectedTab = 0
     
     var body: some Scene {
         WindowGroup {
-            AuthenticationView()
+            AuthenticationView(selectedTab: $selectedTab)
                 .onAppear {
                     // Request notification permissions and set up daily notifications
                     notificationManager.checkNotificationStatus()
+                    setupNotificationHandling()
                 }
                 .preferredColorScheme(getColorScheme())
         }
@@ -32,5 +34,9 @@ struct EcoTeenApp: App {
         default:
             return nil
         }
+    }
+    
+    private func setupNotificationHandling() {
+        UNUserNotificationCenter.current().delegate = NotificationDelegate.shared
     }
 }

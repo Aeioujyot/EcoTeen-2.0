@@ -19,16 +19,46 @@ struct ResultsView: View {
                 VStack(spacing: 20) {
                     VStack(spacing: 10) {
                         Text("Your Carbon Footprint")
-                            .font(.title)
-                            .bold()
+                            .font(.system(size: DeviceScale.titleSize, weight: .bold))
                         
                         Text("\(result.dailyEmissions, specifier: "%.1f") kg CO₂/day")
-                            .font(.largeTitle)
+                            .font(.system(size: DeviceScale.largeTitleSize, weight: .bold))
                             .foregroundColor(viewModel.getEmissionColor(for: result.dailyEmissions))
                         
-                        Text("\(result.annualEmissions, specifier: "%.0f") kg CO₂/year")
-                            .font(.title2)
-                            .foregroundColor(Color("SecondaryText"))
+                        HStack(spacing: 40) {
+                            VStack(spacing: 5) {
+                                Text("\(result.annualEmissions, specifier: "%.0f")")
+                                    .font(.title2)
+                                    .bold()
+                                Text("kg CO₂/year")
+                                    .font(.caption)
+                                    .foregroundColor(Color("SecondaryText"))
+                            }
+                            
+                            Rectangle()
+                                .foregroundColor(Color("SecondaryText").opacity(0.3))
+                                .frame(width: 1, height: 40)
+                            
+                            VStack(spacing: 5) {
+                                if result.equivalentTrees <= 0 {
+                                    Text("🌟")
+                                        .font(.title)
+                                    Text("Amazing! You're living")
+                                        .font(.caption)
+                                        .foregroundColor(Color("SecondaryText"))
+                                    Text("within Earth's capacity!")
+                                        .font(.caption)
+                                        .foregroundColor(Color("SecondaryText"))
+                                } else {
+                                    Text("\(result.equivalentTrees)")
+                                        .font(.title2)
+                                        .bold()
+                                    Text("trees needed")
+                                        .font(.caption)
+                                        .foregroundColor(Color("SecondaryText"))
+                                }
+                            }
+                        }
                         
                         Text("Impact Level: \(result.impactLevel)")
                             .font(.headline)
@@ -122,10 +152,12 @@ struct ResultsView: View {
         case "Excellent":
             return .green
         case "Good":
-            return .blue
+            return Color(red: 0.54, green: 0.76, blue: 0.29) // Light Green
         case "Average":
-            return .orange
+            return .yellow
         case "High":
+            return .orange
+        case "Very High":
             return .red
         default:
             return .purple

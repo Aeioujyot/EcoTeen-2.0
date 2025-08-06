@@ -76,6 +76,7 @@ class NotificationManager: ObservableObject {
         content.body = "How eco-friendly was your day? Log your carbon footprint and see your impact! 📊"
         content.sound = .default
         content.badge = 1
+        content.userInfo = ["navigateTo": "calculator"]
         
         // Create trigger for 6:00 PM daily
         var dateComponents = DateComponents()

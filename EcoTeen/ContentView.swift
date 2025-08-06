@@ -10,16 +10,39 @@ import SwiftUI
 struct ContentView: View {
     @State private var selectedTab = 0
     @StateObject private var viewModel = CarbonFootprintViewModel()
+    @State private var showSplashScreen = true
     @Environment(\.horizontalSizeClass) var horizontalSizeClass
     @Environment(\.verticalSizeClass) var verticalSizeClass
     
+    init(initialSelectedTab: Int = 0) {
+        _selectedTab = State(initialValue: initialSelectedTab)
+    }
+    
     var body: some View {
-        if UIDevice.current.userInterfaceIdiom == .pad {
-            // iPad layout
-            iPadLayout
-        } else {
-            // iPhone layout with tab bar
-            iPhoneLayout
+        ZStack {
+            if showSplashScreen {
+                SplashScreenView()
+                    .transition(.opacity)
+            } else {
+                if UIDevice.current.userInterfaceIdiom == .pad {
+                    // iPad layout
+                    iPadLayout
+                } else {
+                    // iPhone layout with tab bar
+                    iPhoneLayout
+                }
+            }
+        }
+        .onAppear {
+            // Hide splash screen after 2 seconds
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                showSplashScreen = false
+            }
+            
+            // Listen for notification navigation
+            NotificationCenter.default.addObserver(forName: .navigateToCalculator, object: nil, queue: .main) { _ in
+                selectedTab = 1 // Calculator tab
+            }
         }
     }
     
@@ -61,25 +84,8 @@ struct ContentView: View {
     }
     
     var iPadLayout: some View {
-        Group {
-            if verticalSizeClass == .regular && horizontalSizeClass == .regular {
-                iPadSidebarLayout
-            } else {
-                iPadTabBarLayout
-            }
-        }
-    }
-    
-    var iPadSidebarLayout: some View {
-        NavigationSplitView {
-            sidebarContent
-        } detail: {
-            detailContent
-        }
-        .navigationSplitViewStyle(.prominentDetail)
-        .accentColor(.green)
-        .environmentObject(viewModel)
-        .background(Color("BackgroundColor"))
+        // Always use tab bar layout for iPad - like a bigger iPhone
+        iPadTabBarLayout
     }
     
     var iPadTabBarLayout: some View {
@@ -119,79 +125,6 @@ struct ContentView: View {
         .background(Color("BackgroundColor"))
     }
     
-    var sidebarContent: some View {
-        List {
-            ForEach(0..<5) { index in
-                sidebarButton(for: index)
-            }
-        }
-        .navigationTitle("EcoTeen")
-        .listStyle(SidebarListStyle())
-        .frame(minWidth: 280, maxWidth: 320)
-        .navigationBarTitleDisplayMode(.large)
-    }
-    
-    func sidebarButton(for index: Int) -> some View {
-        Button(action: { selectedTab = index }) {
-            HStack {
-                Image(systemName: tabIcon(for: index))
-                    .frame(width: 30)
-                Text(tabTitle(for: index))
-                    .font(.body)
-                Spacer()
-            }
-            .foregroundColor(selectedTab == index ? .white : .primary)
-            .padding(.vertical, 8)
-            .padding(.horizontal, 12)
-            .background(
-                RoundedRectangle(cornerRadius: 8)
-                    .foregroundColor(selectedTab == index ? Color.green : Color.clear)
-            )
-        }
-        .buttonStyle(PlainButtonStyle())
-    }
-    
-    var detailContent: some View {
-        Group {
-            switch selectedTab {
-            case 0:
-                HomeView(selectedTab: $selectedTab)
-            case 1:
-                CalculatorView()
-            case 2:
-                HistoryView()
-            case 3:
-                TipsView()
-            case 4:
-                ProfileView()
-            default:
-                HomeView(selectedTab: $selectedTab)
-            }
-        }
-        .id(selectedTab)
-    }
-    
-    func tabIcon(for index: Int) -> String {
-        switch index {
-        case 0: return "house.fill"
-        case 1: return "leaf.circle.fill"
-        case 2: return "chart.line.uptrend.xyaxis"
-        case 3: return "lightbulb.fill"
-        case 4: return "person.circle.fill"
-        default: return "house.fill"
-        }
-    }
-    
-    func tabTitle(for index: Int) -> String {
-        switch index {
-        case 0: return "Home"
-        case 1: return "Calculator"
-        case 2: return "History"
-        case 3: return "Tips"
-        case 4: return "Profile"
-        default: return "Home"
-        }
-    }
 }
 
 #Preview {

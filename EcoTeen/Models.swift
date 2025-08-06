@@ -29,15 +29,25 @@ struct CarbonFootprintData: Codable {
     // Water Usage
     var showerMinutes: Double = 0.0
     
-    // Emission Factors (kg CO2) - Updated for better accuracy
-    static let carEmissionFactor = 0.411 // kg CO2 per mile (EPA 2023 average)
-    static let busEmissionFactor = 0.064 // kg CO2 per mile (public transit average)
-    static let screenTimeEmissionFactor = 0.05 // kg CO2 per hour (teenager-friendly calculation)
-    static let foodEmissionFactor = 1.5 // kg CO2 per kg non-meat food (teenager-friendly calculation)
-    static let meatEmissionFactor = 6.5 // kg CO2 per kg meat (teenager-friendly calculation)
-    static let plasticItemEmissionFactor = 0.02 // kg CO2 per item (teenager-friendly calculation)
-    static let plasticUtensilEmissionFactor = 0.005 // kg CO2 per utensil (teenager-friendly calculation)
-    static let waterEmissionFactor = 0.002 // kg CO2 per minute (teenager-friendly calculation)
+    // Emission Factors (kg CO2) - Updated with scientific sources
+    // Travel - EPA data
+    static let carEmissionFactor = 0.41 // kg CO2 per mile (EPA - average gasoline car ~22mpg)
+    static let busEmissionFactor = 0.18 // kg CO2 per mile (EPA - city bus ~28% occupancy)
+    
+    // Digital - Based on 60W device, U.S. grid average
+    static let screenTimeEmissionFactor = 0.02 // kg CO2 per hour (IEA, US EIA)
+    
+    // Diet - Our World in Data
+    static let mealEmissionFactor = 1.6 // kg CO2 per meal (≈4.7 kg/day ÷ 3 meals)
+    static let meatMealAdditionalFactor = 2.0 // kg CO2 additional per meat meal vs vegetarian
+    
+    // Plastic - LCA studies
+    static let plasticItemEmissionFactor = 0.055 // kg CO2 per item (average 0.03-0.08)
+    static let plasticUtensilEmissionFactor = 0.02 // kg CO2 per utensil (~5g disposable cutlery)
+    
+    // Water - US DOE
+    static let waterEmissionFactor = 0.11 // kg CO2 per minute (hot water ~2.1 kWh/10 min shower)
+    
     static let averageMealWeight = 0.4 // kg per meal (teenager average)
     
     var travelEmissions: Double {
@@ -50,9 +60,11 @@ struct CarbonFootprintData: Codable {
     }
     
     var dietEmissions: Double {
-        let nonMeatFood = totalFoodKg - meatKg
-        return (nonMeatFood * CarbonFootprintData.foodEmissionFactor) + 
-               (meatKg * CarbonFootprintData.meatEmissionFactor)
+        let numberOfMeals = totalFoodKg / CarbonFootprintData.averageMealWeight
+        let meatPercentage = totalFoodKg > 0 ? meatKg / totalFoodKg : 0.0
+        let baseMealEmissions = numberOfMeals * CarbonFootprintData.mealEmissionFactor
+        let additionalMeatEmissions = numberOfMeals * meatPercentage * CarbonFootprintData.meatMealAdditionalFactor
+        return baseMealEmissions + additionalMeatEmissions
     }
     
     var plasticEmissions: Double {
@@ -111,8 +123,11 @@ struct CarbonFootprintData: Codable {
         
         let travel = (carMiles * carEmissionFactor) + (busMiles * busEmissionFactor)
         let digital = screenTimeHours * screenTimeEmissionFactor
-        let nonMeatFood = totalFoodKg - meatKg
-        let diet = (nonMeatFood * foodEmissionFactor) + (meatKg * meatEmissionFactor)
+        let numberOfMeals = totalFoodKg / averageMealWeight
+        let meatPercentage = totalFoodKg > 0 ? meatKg / totalFoodKg : 0.0
+        let baseMealEmissions = numberOfMeals * mealEmissionFactor
+        let additionalMeatEmissions = numberOfMeals * meatPercentage * meatMealAdditionalFactor
+        let diet = baseMealEmissions + additionalMeatEmissions
         let plastic = Double(plasticBottlesBagsCups) * plasticItemEmissionFactor + Double(plasticUtensils) * plasticUtensilEmissionFactor
         let water = showerMinutes * waterEmissionFactor
         
@@ -125,6 +140,7 @@ struct CarbonFootprintResult: Codable {
     let date: Date
     let dailyEmissions: Double
     let annualEmissions: Double
+    let equivalentTrees: Int
     let travelPercentage: Double
     let digitalPercentage: Double
     let dietPercentage: Double
@@ -134,13 +150,13 @@ struct CarbonFootprintResult: Codable {
     
     var impactLevel: String {
         switch dailyEmissions {
-        case 0..<5:
+        case 0..<7:
             return "Excellent"
-        case 5..<10:
+        case 7..<13:
             return "Good"
-        case 10..<15:
+        case 13..<20:
             return "Average"
-        case 15..<20:
+        case 20..<27:
             return "High"
         default:
             return "Very High"
@@ -195,10 +211,12 @@ struct CarbonFootprintResult: Codable {
         }
         
         // Positive reinforcement for low usage
-        if dailyEmissions < 5 {
-            suggestions.append("Excellent! Your daily footprint is very low - you're making a real difference! 🌱")
+        if dailyEmissions < 7 {
+            suggestions.append("Excellent! Your daily footprint is very low - you're making a real difference!")
+        } else if dailyEmissions < 13 {
+            suggestions.append("Good work! You're doing better than average - keep it up!")
         } else if suggestions.isEmpty {
-            suggestions.append("Good work! Small daily changes add up to big environmental impact over time")
+            suggestions.append("Small daily changes add up to big environmental impact over time")
         }
         
         // Return maximum 3 most relevant tips

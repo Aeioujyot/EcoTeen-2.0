@@ -10,10 +10,11 @@ import SwiftUI
 struct AuthenticationView: View {
     @StateObject private var networkManager = NetworkManager.shared
     @State private var showingRegistration = false
+    @Binding var selectedTab: Int
     
     var body: some View {
         if networkManager.isAuthenticated {
-            ContentView()
+            ContentView(initialSelectedTab: selectedTab)
         } else {
             if showingRegistration {
                 RegistrationView(showingRegistration: $showingRegistration)
@@ -339,5 +340,5 @@ struct AuthTextField: View {
 }
 
 #Preview {
-    AuthenticationView()
+    AuthenticationView(selectedTab: .constant(0))
 }

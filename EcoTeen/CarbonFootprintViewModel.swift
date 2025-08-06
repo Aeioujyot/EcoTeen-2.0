@@ -14,6 +14,7 @@ class CarbonFootprintViewModel: ObservableObject {
     @Published var savedResults: [CarbonFootprintResult] = []
     @Published var isSubmittingToBackend = false
     @Published var backendSyncStatus: BackendSyncStatus = .idle
+    @Published var selectedDate = Date() // Default to today
     
     private let userDefaults = UserDefaults.standard
     private let resultsKey = "savedCarbonFootprintResults"
@@ -31,10 +32,13 @@ class CarbonFootprintViewModel: ObservableObject {
     }
     
     func calculateFootprint() {
+        let equivalentTrees = Int(16.6 * footprintData.totalDailyEmissions - 369)
+        
         let result = CarbonFootprintResult(
-            date: Date(),
+            date: selectedDate, // Use the selected date instead of current date
             dailyEmissions: footprintData.totalDailyEmissions,
             annualEmissions: footprintData.totalAnnualEmissions,
+            equivalentTrees: equivalentTrees,
             travelPercentage: footprintData.travelPercentage,
             digitalPercentage: footprintData.digitalPercentage,
             dietPercentage: footprintData.dietPercentage,
@@ -48,42 +52,40 @@ class CarbonFootprintViewModel: ObservableObject {
     
     func saveCurrentResult() {
         if let result = currentResult {
-            // Check if there's already a result for today
+            // Check if there's already a result for the selected date
             let calendar = Calendar.current
-            let todayStart = calendar.startOfDay(for: Date())
+            let selectedDateStart = calendar.startOfDay(for: selectedDate)
             
-            // Remove any existing result from today
+            // Remove any existing result from the selected date
             savedResults.removeAll { existingResult in
-                calendar.isDate(existingResult.date, inSameDayAs: todayStart)
+                calendar.isDate(existingResult.date, inSameDayAs: selectedDateStart)
             }
             
             // Add the new result
             savedResults.append(result)
             saveToPersistence()
             
-            // Sync to backend if authenticated
-            if networkManager.isAuthenticated {
-                syncToBackend()
-            }
+            // Always sync to backend in anonymous mode
+            syncToBackend()
         }
     }
     
     func syncToBackend() {
-        guard networkManager.isAuthenticated else {
-            backendSyncStatus = .failure("Not authenticated")
-            return
-        }
-        
+        // No authentication check needed for anonymous mode
         isSubmittingToBackend = true
         backendSyncStatus = .syncing
         
         Task {
             do {
-                let response = try await networkManager.submitCarbonFootprint(footprintData)
+                // Use anonymous submission directly
+                let response = try await networkManager.submitAnonymousCarbonFootprint(footprintData)
                 
                 await MainActor.run {
                     isSubmittingToBackend = false
                     backendSyncStatus = .success
+                    print("iOS Backend Sync Success: \(response.message)")
+                    print("Submission ID: \(response.submission_id)")
+                    print("Total emissions: \(response.total_daily_emissions)")
                     
                     // Reset status after 3 seconds
                     DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
@@ -94,6 +96,7 @@ class CarbonFootprintViewModel: ObservableObject {
                 await MainActor.run {
                     isSubmittingToBackend = false
                     backendSyncStatus = .failure(error.localizedDescription)
+                    print("iOS Backend Sync Failed: \(error.localizedDescription)")
                     
                     // Reset status after 5 seconds
                     DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
@@ -106,11 +109,13 @@ class CarbonFootprintViewModel: ObservableObject {
     
     func getEmissionColor(for value: Double) -> Color {
         switch value {
-        case 0..<5:
+        case 0..<7:
             return .green
-        case 5..<10:
+        case 7..<13:
+            return Color(red: 0.54, green: 0.76, blue: 0.29) // Light Green
+        case 13..<20:
             return .yellow
-        case 10..<15:
+        case 20..<27:
             return .orange
         default:
             return .red
@@ -167,5 +172,34 @@ class CarbonFootprintViewModel: ObservableObject {
     
     func clearFootprintData() {
         footprintData = CarbonFootprintData()
+    }
+    
+    // Load existing data for the selected date if it exists
+    func loadDataForSelectedDate() {
+        let calendar = Calendar.current
+        let selectedDateStart = calendar.startOfDay(for: selectedDate)
+        
+        // Find existing result for the selected date
+        if let existingResult = savedResults.first(where: { existingResult in
+            calendar.isDate(existingResult.date, inSameDayAs: selectedDateStart)
+        }) {
+            // Load the existing data into the form
+            footprintData = existingResult.footprintData
+            currentResult = existingResult
+        } else {
+            // Clear the form for a new entry
+            clearFootprintData()
+            currentResult = nil
+        }
+    }
+    
+    // Check if there's existing data for the selected date
+    func hasDataForSelectedDate() -> Bool {
+        let calendar = Calendar.current
+        let selectedDateStart = calendar.startOfDay(for: selectedDate)
+        
+        return savedResults.contains { existingResult in
+            calendar.isDate(existingResult.date, inSameDayAs: selectedDateStart)
+        }
     }
 }
